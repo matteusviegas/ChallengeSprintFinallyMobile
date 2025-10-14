@@ -15,6 +15,12 @@ export default function IndexScreen() {
         title="Login"
         onPress={() => router.push('./TelaLogin')} // aponta para a tela de login
       />
+
+      
+      <Button
+        title="Home"
+        onPress={() => router.push('./Home')} // aponta para a tela de login
+      />
     </View>
   );
 }
