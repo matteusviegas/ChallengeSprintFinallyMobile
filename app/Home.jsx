@@ -1,4 +1,3 @@
-// TelaHome.js
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -6,8 +5,11 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 export default function TelaHome() {
   const cards = [
     { nome: 'Perfil', icone: 'person', rota: './TelaPerfil' },
+        { nome: 'Glicemi', icone: 'person', rota: './Glicemia' },
+
+        { nome: 'pratadas', icone: 'restaurant', rota: './ListadePratos' },
     { nome: 'Cozinha', icone: 'restaurant', rota: './TelaCozinha' },
-    { nome: 'Cuidados', icone: 'healing', rota: '/TelaMensagens' },
+    { nome: 'Cuidados', icone: 'healing', rota: './Cuidados' },
     { nome: 'Equipe', icone: 'lightbulb', rota: '/TelaNotificacoes' },
     { nome: 'Sugestão', icone: 'help', rota: '/TelaAjuda' },
      { nome: 'Persoalizaacooo', icone: 'help', rota: './TelaPersonalizacao' },

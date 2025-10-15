@@ -8,30 +8,30 @@ export default function IndexScreen() {
 
       <Button
         title="Cadastro"
-        onPress={() => router.push('./TelaCadastro')} // caminho correto
+        onPress={() => router.push('./TelaCadastro')} 
       />
 
       <Button
         title="Login"
-        onPress={() => router.push('./TelaLogin')} // aponta para a tela de login
+        onPress={() => router.push('./TelaLogin')} 
       />
 
       
       <Button
         title="Home"
-        onPress={() => router.push('./Home')} // aponta para a tela de login
+        onPress={() => router.push('./Home')} 
       />
 
       <Button
         title="DashBoard"
-        onPress={() => router.push('./DashBoard')} // aponta para a tela de login
+        onPress={() => router.push('./DashBoard')} 
       />
 
 
       
       <Button
         title="Membros"
-        onPress={() => router.push('./Membros')} // aponta para a tela de login
+        onPress={() => router.push('./Membros')} 
       />
     </View>
   );

@@ -25,7 +25,7 @@ export default function TelaCadastro() {
     }
 
     Alert.alert('Sucesso', 'Cadastro realizado!');
-    router.push('/TelaLogin'); // Navega para login
+    router.push('/TelaLogin'); 
   };
 
   return (
@@ -60,7 +60,6 @@ export default function TelaCadastro() {
         style={{ width: '20%', borderWidth: 1, borderRadius: 8, padding: 10, marginBottom: 10 }}
       />
 
-      {/* Checkbox customizado */}
       <TouchableOpacity
         onPress={() => setAceitaTermos(!aceitaTermos)}
         style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}

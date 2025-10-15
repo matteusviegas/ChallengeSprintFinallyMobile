@@ -45,10 +45,10 @@ export default function TelaCozinha() {
           <TouchableOpacity style={styles.botao} onPress={handleAdicionar}>
             <Text style={styles.botaoText}>Adicionar</Text>
           </TouchableOpacity>
+          
         </View>
       )}
 
-      {/* Botões extras - fora da geladeira, alinhados em linha */}
       <View style={styles.botoesExtras}>
         <TouchableOpacity
           style={[styles.botao, styles.botaoExtra]}
