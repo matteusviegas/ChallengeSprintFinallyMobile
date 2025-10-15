@@ -18,18 +18,21 @@ export default function TelaCozinha() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.texto}>Bem-vindo à sua cozinha! Aqui você pode controlar seus alimentos.</Text>
+      <Text style={styles.texto}>Conta pra gente:</Text>
+      <Text style={styles.texto}>O que possui aí com você que queria montar uma RECEITA de acordo com o que BUSCA?</Text>
+      <Text style={styles.texto}>Na minha geladeira tem:</Text>
 
-      {/* Geladeira */}
       <TouchableOpacity
         style={[styles.geladeira, geladeiraAberta && styles.geladeiraAberta]}
         onPress={() => setGeladeiraAberta(!geladeiraAberta)}
+        activeOpacity={1}
       >
         <MaterialIcons name="kitchen" size={50} color="#fff" />
-        <Text style={styles.geladeiraText}>{geladeiraAberta ? 'Fechar Geladeira' : 'Abrir Geladeira'}</Text>
+        <Text style={styles.geladeiraText}>
+          {geladeiraAberta ? 'Fechar Geladeira' : 'Abrir Geladeira'}
+        </Text>
       </TouchableOpacity>
 
-      {/* Conteúdo da geladeira */}
       {geladeiraAberta && (
         <View style={styles.conteudoGeladeira}>
           <Text style={styles.titulo}>Adicionar alimento</Text>
@@ -42,21 +45,30 @@ export default function TelaCozinha() {
           <TouchableOpacity style={styles.botao} onPress={handleAdicionar}>
             <Text style={styles.botaoText}>Adicionar</Text>
           </TouchableOpacity>
-
-          <View style={styles.botoesExtras}>
-            <TouchableOpacity style={styles.botao} onPress={() => Alert.alert('Camera', 'Abrir câmera')}>
-              <Text style={styles.botaoText}>Camera</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.botao} onPress={() => Alert.alert('Documento', 'Selecionar documento')}>
-              <Text style={styles.botaoText}>Documento</Text>
-            </TouchableOpacity>
-          </View>
-
-          <TouchableOpacity style={[styles.botao, { backgroundColor: '#888' }]} onPress={() => router.push('/')}>
-            <Text style={styles.botaoText}>Voltar ao Menu</Text>
-          </TouchableOpacity>
         </View>
       )}
+
+      {/* Botões extras - fora da geladeira, alinhados em linha */}
+      <View style={styles.botoesExtras}>
+        <TouchableOpacity
+          style={[styles.botao, styles.botaoExtra]}
+          onPress={() => Alert.alert('Camera', 'Abrir câmera')}
+        >
+          <Text style={styles.botaoText}>Câmera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.botao, styles.botaoExtra]}
+          onPress={() => Alert.alert('Documento', 'Selecionar documento')}
+        >
+          <Text style={styles.botaoText}>Documento</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.botao, styles.botaoExtra, { backgroundColor: '#888' }]}
+          onPress={() => router.push('/')}
+        >
+          <Text style={styles.botaoText}>Voltar</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -70,11 +82,11 @@ const styles = StyleSheet.create({
   },
   texto: {
     fontSize: 18,
-    marginBottom: 20,
+    marginBottom: 10,
     textAlign: 'center',
   },
   geladeira: {
-    backgroundColor: '#3D85C6',
+    backgroundColor: '#2AAD7F',
     width: '80%',
     padding: 20,
     borderRadius: 15,
@@ -82,7 +94,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   geladeiraAberta: {
-    backgroundColor: '#6FA8DC',
+    backgroundColor: '#2AAD7F',
   },
   geladeiraText: {
     color: 'white',
@@ -95,6 +107,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     alignItems: 'center',
+    marginBottom: 15,
   },
   titulo: {
     fontSize: 20,
@@ -102,18 +115,18 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#aaa',
+    borderColor: '#C7E8DD',
+    backgroundColor: '#C7E8DD',
     width: '100%',
     borderRadius: 8,
     padding: 10,
     marginBottom: 10,
   },
   botao: {
-    backgroundColor: '#3D85C6',
+    backgroundColor: '#2AAD7F',
     padding: 10,
     borderRadius: 8,
     marginVertical: 5,
-    width: '100%',
     alignItems: 'center',
   },
   botaoText: {
@@ -121,8 +134,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   botoesExtras: {
-    flexDirection: 'row',
+    flexDirection: 'col',
     justifyContent: 'space-between',
-    width: '100%',
+    width: '45%',
+    paddingHorizontal: 20,
+    marginTop: 10,
+  },
+  botaoExtra: {
+    flex: 1,
+    marginHorizontal: 5,
   },
 });
