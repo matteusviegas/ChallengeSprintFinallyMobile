@@ -1,7 +1,19 @@
-// TelaCadastro.js
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Button, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  Image,
+  Pressable,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+// Importando os ícones locais
+import userIcon from '../src/assets/icons/User.png';
+import { default as confirmIcon, default as senhaIcon } from '../src/assets/icons/lock.png';
+import emailIcon from '../src/assets/icons/mail.png';
 
 export default function TelaCadastro() {
   const [nome, setNome] = useState('');
@@ -25,64 +37,185 @@ export default function TelaCadastro() {
     }
 
     Alert.alert('Sucesso', 'Cadastro realizado!');
-    router.push('/TelaLogin'); 
+    router.push('/TelaLogin');
+  };
+
+  // ✅ Estilos
+  const inputContainerStyle = {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '80%',
+    borderWidth: 1,
+    borderRadius: 20,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    marginBottom: 10,
+    backgroundColor: '#98E398',
+    borderColor: '#fff',
+  };
+
+  const inputTextStyle = {
+    flex: 1,
+    color: '#2AAD7F',
+    fontFamily: 'Poppins',
+    fontWeight: 'bold',
+  };
+
+  const iconStyle = {
+    width: 20,
+    height: 20,
+    marginRight: 10,
+    resizeMode: 'contain',
   };
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-      <Text style={{ fontSize: 24, marginBottom: 20 }}>Cadastro</Text>
+    <View
+      style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 16,
+        padding: 20,
+        backgroundColor: '#000',
+      }}
+    >
+      <Text
+        style={{
+          fontSize: 24,
+          marginBottom: 20,
+          color: '#fff',
+          fontFamily: 'Poppins',
+          fontWeight: 'bold',
+        }}
+      >
+        Insira seus dados
+      </Text>
 
-      <TextInput
-        placeholder="Nome"
-        value={nome}
-        onChangeText={setNome}
-        style={{ width: '20%', borderWidth: 1, borderRadius: 8, padding: 10, marginBottom: 10 }}
-      />
-      <TextInput
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        style={{ width: '20%', borderWidth: 1, borderRadius: 8, padding: 10, marginBottom: 10 }}
-      />
-      <TextInput
-        placeholder="Senha"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry
-        style={{ width: '20%', borderWidth: 1, borderRadius: 8, padding: 10, marginBottom: 10 }}
-      />
-      <TextInput
-        placeholder="Confirmar Senha"
-        value={confirmSenha}
-        onChangeText={setConfirmSenha}
-        secureTextEntry
-        style={{ width: '20%', borderWidth: 1, borderRadius: 8, padding: 10, marginBottom: 10 }}
-      />
+      {/* Nome */}
+      <View style={inputContainerStyle}>
+        <Image source={userIcon} style={iconStyle} />
+        <TextInput
+          placeholder="Nome de usuário:"
+          value={nome}
+          onChangeText={setNome}
+          style={inputTextStyle}
+          placeholderTextColor="#2AAD7F"
+        />
+      </View>
 
+      {/* Email */}
+      <View style={inputContainerStyle}>
+        <Image source={emailIcon} style={iconStyle} />
+        <TextInput
+          placeholder="E-mail:"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          style={inputTextStyle}
+          placeholderTextColor="#2AAD7F"
+        />
+      </View>
+
+      {/* Senha */}
+      <View style={inputContainerStyle}>
+        <Image source={senhaIcon} style={iconStyle} />
+        <TextInput
+          placeholder="Senha:"
+          value={senha}
+          onChangeText={setSenha}
+          secureTextEntry
+          style={inputTextStyle}
+          placeholderTextColor="#2AAD7F"
+        />
+      </View>
+
+      {/* Confirmar Senha */}
+      <View style={inputContainerStyle}>
+        <Image source={confirmIcon} style={iconStyle} />
+        <TextInput
+          placeholder="Confirmar Senha:"
+          value={confirmSenha}
+          onChangeText={setConfirmSenha}
+          secureTextEntry
+          style={inputTextStyle}
+          placeholderTextColor="#2AAD7F"
+        />
+      </View>
+
+      {/* Termos */}
       <TouchableOpacity
         onPress={() => setAceitaTermos(!aceitaTermos)}
-        style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}
-      >
-        <View style={{
-          width: 20,
-          height: 20,
-          borderWidth: 1,
-          borderColor: '#000',
-          marginRight: 10,
-          justifyContent: 'center',
+        style={{
+          flexDirection: 'row',
           alignItems: 'center',
-          backgroundColor: aceitaTermos ? 'black' : 'white'
-        }}>
-          {aceitaTermos && <Text style={{ color: 'white' }}>✓</Text>}
+          marginBottom: 20,
+          paddingHorizontal: 10,
+        }}
+      >
+        <View
+          style={{
+            width: 15,
+            height: 15,
+            borderWidth: 1,
+            borderColor: '#fff',
+            marginRight: 10,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: aceitaTermos ? '#98E398' : '#000',
+          }}
+        >
+          {aceitaTermos && <Text style={{ color: '#000' }}>✓</Text>}
         </View>
-        <Text>Aceito os termos</Text>
+        <Text
+          style={{
+            color: '#98E398',
+            fontFamily: 'Poppins',
+            fontWeight: 'bold',
+          }}
+        >
+          Ao continuar, você aceita nossa Política de Privacidade e Termos de Uso
+        </Text>
       </TouchableOpacity>
 
-      <Button title="Cadastrar" onPress={handleCadastrar} />
+      {/* Botão Cadastrar */}
+      <Pressable
+        onPress={handleCadastrar}
+        style={{
+          backgroundColor: '#98E398',
+          paddingVertical: 14,
+          paddingHorizontal: 40,
+          borderRadius: 20,
+          borderWidth: 1,
+          borderColor: '#fff',
+        }}
+      >
+        <Text
+          style={{
+            color: '#000',
+            fontFamily: 'Poppins',
+            fontWeight: 'bold',
+            fontSize: 16,
+            textAlign: 'center',
+          }}
+        >
+          Cadastrar
+        </Text>
+      </Pressable>
 
-      <TouchableOpacity onPress={() => router.push('/TelaLogin')} style={{ marginTop: 20 }}>
-        <Text style={{ color: 'blue' }}>Já tem uma conta? Faça login</Text>
+      {/* Link para login */}
+      <TouchableOpacity
+        onPress={() => router.push('/TelaLogin')}
+        style={{ marginTop: 20 }}
+      >
+        <Text
+          style={{
+            color: '#fff',
+            fontFamily: 'Poppins',
+            fontWeight: 'bold',
+          }}
+        >
+          Já tem uma conta? <Text style={{ color: '#98E398' }}>login</Text>   
+        </Text>
       </TouchableOpacity>
     </View>
   );

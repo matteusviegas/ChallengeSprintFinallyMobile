@@ -10,14 +10,15 @@ export default function TelaHome() {
         { nome: 'pratadas', icone: 'restaurant', rota: './ListadePratos' },
     { nome: 'Cozinha', icone: 'restaurant', rota: './TelaCozinha' },
     { nome: 'Cuidados', icone: 'healing', rota: './Cuidados' },
-    { nome: 'Equipe', icone: 'lightbulb', rota: '/TelaNotificacoes' },
-    { nome: 'Sugestão', icone: 'help', rota: '/TelaAjuda' },
+    { nome: 'Equipe', icone: 'lightbulb', rota: '/Membros' },
+    { nome: 'Sugestão', icone: 'help', rota: '/Sugestao' },
      { nome: 'Persoalizaacooo', icone: 'help', rota: './TelaPersonalizacao' },
   ];
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Tela Home</Text>
+      <Text style={styles.titulo}>Selecione o campo 
+desejado        </Text>
 
       <View style={styles.grid}>
         {cards.map((card, index) => (

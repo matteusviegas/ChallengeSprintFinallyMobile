@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
+    backgroundColor:'#98E398',  
     color: '#2e7d32',
   },
   section: {

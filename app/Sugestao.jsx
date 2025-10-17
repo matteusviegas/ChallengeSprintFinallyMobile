@@ -22,17 +22,18 @@ export default function SugestaoScreen() {
         Sua sugestão é importante para trazermos melhorias benéficas!
       </Text>
 
-      <Text style={styles.label}>Escreva aqui sua sugestão/reclamação:</Text>
+      <Text style={styles.label}>Envie aqui sua sugestao</Text>
       <TextInput
         style={styles.textArea}
         multiline
         numberOfLines={5}
-        placeholder="Digite sua sugestão aqui..."
+        placeholder="Escreva aqui sua sugestão/reclamação"
         value={sugestao}
         onChangeText={setSugestao}
       />
 
       <Button title="ENVIAR SUGESTÃO" onPress={enviarSugestao} />
+      <Button title="Voltar"  />
     </ScrollView>
   );
 }
@@ -40,20 +41,20 @@ export default function SugestaoScreen() {
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    backgroundColor: '#e3f2fd',
+    backgroundColor: '#000',
     flexGrow: 1,
     justifyContent: 'center',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1565c0',
+    color: '#ffff',
     marginBottom: 10,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 16,
-    color: '#333',
+    color: '#ffff',
     marginBottom: 20,
     textAlign: 'center',
   },

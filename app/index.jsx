@@ -11,11 +11,6 @@ export default function IndexScreen() {
         onPress={() => router.push('./TelaCadastro')} 
       />
 
-      <Button
-        title="Login"
-        onPress={() => router.push('./TelaLogin')} 
-      />
-
       
       <Button
         title="Home"
