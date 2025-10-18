@@ -4,15 +4,14 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function TelaHome() {
   const cards = [
-    { nome: 'Perfil', icone: 'person', rota: './TelaPerfil' },
-        { nome: 'Glicemi', icone: 'person', rota: './Glicemia' },
+    { nome: 'Meu Perfil', icone: 'person', rota: './TelaPersonalizacao' },
+        { nome: 'Cozinhar', icone: 'restaurant', rota: './TelaCozinha' },
+        { nome: 'Cuidados', icone: 'healing', rota: './Cuidados' },
 
-        { nome: 'pratadas', icone: 'restaurant', rota: './ListadePratos' },
-    { nome: 'Cozinha', icone: 'restaurant', rota: './TelaCozinha' },
-    { nome: 'Cuidados', icone: 'healing', rota: './Cuidados' },
+    { nome: 'Glicemi', icone: 'person', rota: './Glicemia' },
     { nome: 'Equipe', icone: 'lightbulb', rota: '/Membros' },
     { nome: 'Sugestão', icone: 'help', rota: '/Sugestao' },
-     { nome: 'Persoalizaacooo', icone: 'help', rota: './TelaPersonalizacao' },
+     { nome: 'Historico', icone: 'help', rota: './DashBoard' },
   ];
 
   return (

@@ -15,6 +15,8 @@ import userIcon from '../src/assets/icons/User.png';
 import { default as confirmIcon, default as senhaIcon } from '../src/assets/icons/lock.png';
 import emailIcon from '../src/assets/icons/mail.png';
 
+
+
 export default function TelaCadastro() {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -79,6 +81,43 @@ export default function TelaCadastro() {
         backgroundColor: '#000',
       }}
     >
+      {/* ✅ ÁREA DAS 2 IMAGENS NO TOPO */}
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          width: '100%',
+          marginBottom: 20,
+        }}
+      >
+        {/* ✅ Imagem 1 - troque o link ou use import */}
+        <Image
+          source={{ uri: 'https://via.placeholder.com/150' }} // <-- COLOQUE SUA URL AQUI
+          // source={imgTopo1}  // <-- OU use import local
+          style={{
+            width: '48%',
+            height: 100,
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: '#fff',
+          }}
+        />
+
+        {/* ✅ Imagem 2 */}
+        <Image
+          source={{ uri: 'https://via.placeholder.com/150' }} // <-- TROQUE AQUI
+          // source={imgTopo2}
+          style={{
+            width: '48%',
+            height: 100,
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: '#fff',
+          }}
+        />
+      </View>
+
+      {/* ✅ TÍTULO */}
       <Text
         style={{
           fontSize: 24,
@@ -214,7 +253,7 @@ export default function TelaCadastro() {
             fontWeight: 'bold',
           }}
         >
-          Já tem uma conta? <Text style={{ color: '#98E398' }}>login</Text>   
+          Já tem uma conta? <Text style={{ color: '#98E398' }}>login</Text>
         </Text>
       </TouchableOpacity>
     </View>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const pratos = [
   {
@@ -74,6 +74,7 @@ const pratos = [
 
 export default function ListaDePratos() {
   const [selecionado, setSelecionado] = useState(null);
+  const screenWidth = Dimensions.get('window').width; // largura da tela
 
   const togglePrato = (id) => {
     setSelecionado(selecionado === id ? null : id);
@@ -82,7 +83,7 @@ export default function ListaDePratos() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.titulo}>Escolha um prato:</Text>
-      <View style={styles.grid}>
+      <View style={styles.lista}>
         {pratos.map((prato) => (
           <TouchableOpacity
             key={prato.id}
@@ -90,7 +91,10 @@ export default function ListaDePratos() {
             onPress={() => togglePrato(prato.id)}
             activeOpacity={0.9}
           >
-            <Image source={{ uri: prato.imagem }} style={styles.imagem} />
+            <Image
+              source={{ uri: prato.imagem }}
+              style={[styles.imagem, { width: screenWidth - 20, height: 200 }]}
+            />
             <Text style={styles.nome}>{prato.nome}</Text>
 
             {selecionado === prato.id && (
@@ -104,10 +108,21 @@ export default function ListaDePratos() {
                   <Text key={index} style={styles.textoItem}>{index + 1}. {item}</Text>
                 ))}
               </View>
+              
             )}
+       
           </TouchableOpacity>
-        ))}
+       
+       
+       ))}
       </View>
+
+       <TouchableOpacity
+                  style={[styles.botaoExtra, styles.botaoComBorda, { backgroundColor: '#888' }]}
+                  onPress={() => router.push('/')}
+                >
+                  <Text style={styles.botaoText}>Voltar</Text>
+                </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -116,30 +131,29 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
     paddingHorizontal: 10,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#000', // fundo preto
     alignItems: 'center',
   },
   titulo: {
     fontSize: 22,
     fontWeight: 'bold',
     marginBottom: 20,
+    color: '#fff', // título branco
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+  lista: {
+    width: '100%',
   },
   card: {
-    width: '47%',
-    backgroundColor: '#fff',
+    width: '100%',
+    backgroundColor: '#222',
     borderRadius: 12,
-    marginBottom: 15,
+    marginBottom: 20,
     overflow: 'hidden',
     elevation: 3,
   },
   imagem: {
-    width: '100%',
-    height: 120,
+    height: 200,
+    resizeMode: 'cover',
   },
   nome: {
     fontSize: 16,
@@ -149,9 +163,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#2AAD7F',
     color: '#fff',
   },
+  
   detalhes: {
     padding: 10,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#111',
   },
   subtitulo: {
     fontWeight: 'bold',
@@ -162,5 +177,6 @@ const styles = StyleSheet.create({
   textoItem: {
     fontSize: 14,
     marginBottom: 3,
+    color: '#fff',
   },
 });

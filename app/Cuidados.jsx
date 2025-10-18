@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Button, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
-
 export default function App() {
   const [notificacao, setNotificacao] = useState(true);
   const [medicamento, setMedicamento] = useState('Insulina');
@@ -11,7 +10,7 @@ export default function App() {
   const [hidratacaoHorario, setHidratacaoHorario] = useState('10:00 AM');
   const [hidratacaoQuantidade, setHidratacaoQuantidade] = useState('250ml');
 
-  const [refeicaoHorario, setRefeicaoHorario] = useState('12:30 AM');
+  const [refeicaoHorario, setRefeicaoHorario] = useState('12:30 PM');
   const [refeicaoTipo, setRefeicaoTipo] = useState('Almoço');
 
   const [suplementoHorario, setSuplementoHorario] = useState('07:30 AM');
@@ -23,59 +22,88 @@ export default function App() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Registro de Glicemia</Text>
 
-      <View style={styles.section}>
+      {/* Seção Notificação */}
+      <View style={styles.sectionNotificacao}>
         <Text style={styles.sectionTitle}>NOTIFICAÇÃO</Text>
         <Switch value={notificacao} onValueChange={setNotificacao} />
       </View>
 
-      <View style={styles.section}>
-        <Text>Medicamento:</Text>
-        <TextInput style={styles.input} value={medicamento} onChangeText={setMedicamento} />
+      {/* Seções com fundo verde */}
+      <View style={styles.greenSection}>
+        {/* Seção Medicamento */}
+        <View style={styles.section}>
+          <Text style={styles.label}>Medicamento:</Text>
+          <TextInput style={[styles.input, { width: '100%' }]} value={medicamento} onChangeText={setMedicamento} />
 
-        <Text>Horário:</Text>
-        <TextInput style={styles.input} value={horarioMedicamento} onChangeText={setHorarioMedicamento} />
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <Text style={styles.label}>Horário:</Text>
+              <TextInput style={styles.input} value={horarioMedicamento} onChangeText={setHorarioMedicamento} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Text style={styles.label}>Repetir:</Text>
+              <TextInput
+                style={styles.input}
+                value={repetirMedicamento}
+                onChangeText={setRepetirMedicamento}
+                placeholder="Ex: Diário ou Semanal"
+              />
+            </View>
+          </View>
+        </View>
 
-<Text>Repetir:</Text>
-<TextInput
-  style={styles.input}
-  value={repetirMedicamento}
-  onChangeText={setRepetirMedicamento}
-  placeholder="Ex: Diário ou Semanal"
-/>
-       
+        {/* Seção Hidratação */}
+        <View style={styles.section}>
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <Text style={styles.label}>Hidratação - Horário:</Text>
+              <TextInput style={styles.input} value={hidratacaoHorario} onChangeText={setHidratacaoHorario} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Text style={styles.label}>Quantidade:</Text>
+              <TextInput style={styles.input} value={hidratacaoQuantidade} onChangeText={setHidratacaoQuantidade} />
+            </View>
+          </View>
+        </View>
+
+        {/* Seção Refeição */}
+        <View style={styles.section}>
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <Text style={styles.label}>Refeição - Horário:</Text>
+              <TextInput style={styles.input} value={refeicaoHorario} onChangeText={setRefeicaoHorario} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Text style={styles.label}>Tipo:</Text>
+              <TextInput style={styles.input} value={refeicaoTipo} onChangeText={setRefeicaoTipo} />
+            </View>
+          </View>
+        </View>
+
+        {/* Seção Suplemento */}
+        <View style={styles.section}>
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <Text style={styles.label}>Suplemento - Horário:</Text>
+              <TextInput style={styles.input} value={suplementoHorario} onChangeText={setSuplementoHorario} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Text style={styles.label}>Tipo:</Text>
+              <TextInput style={styles.input} value={suplementoTipo} onChangeText={setSuplementoTipo} />
+            </View>
+          </View>
+        </View>
+
+        {/* Seção Alergia */}
+        <View style={styles.section}>
+          <Text style={styles.label}>Possui alergia?</Text>
+          <TextInput style={[styles.input, { width: '100%' }]} value={alergia} onChangeText={setAlergia} />
+          <Text style={styles.smallText}>Não se preocupe, iremos restringir o cardápio de acordo com sua alergia</Text>
+        </View>
       </View>
 
-      <View style={styles.section}>
-        <Text>Hidratação - Horário:</Text>
-        <TextInput style={styles.input} value={hidratacaoHorario} onChangeText={setHidratacaoHorario} />
-
-        <Text>Quantidade:</Text>
-        <TextInput style={styles.input} value={hidratacaoQuantidade} onChangeText={setHidratacaoQuantidade} />
-      </View>
-
-      <View style={styles.section}>
-        <Text>Refeição - Horário:</Text>
-        <TextInput style={styles.input} value={refeicaoHorario} onChangeText={setRefeicaoHorario} />
-
-        <Text>Tipo:</Text>
-        <TextInput style={styles.input} value={refeicaoTipo} onChangeText={setRefeicaoTipo} />
-      </View>
-
-      <View style={styles.section}>
-        <Text>Suplemento - Horário:</Text>
-        <TextInput style={styles.input} value={suplementoHorario} onChangeText={setSuplementoHorario} />
-
-        <Text>Tipo:</Text>
-        <TextInput style={styles.input} value={suplementoTipo} onChangeText={setSuplementoTipo} />
-      </View>
-
-      <View style={styles.section}>
-        <Text>Possui alergia?</Text>
-        <TextInput style={styles.input} value={alergia} onChangeText={setAlergia} />
-        <Text style={styles.smallText}>Não se preocupe, iremos restringir o cardápio de acordo com sua alergia</Text>
-      </View>
-
-      <Button title="Salvar" onPress={() => alert("Dados salvos (não realmente)")}/>
+      {/* Botão salvar */}
+      <Button title="Salvar" onPress={() => alert("Dados salvos (não realmente)")} />
     </ScrollView>
   );
 }
@@ -84,40 +112,50 @@ const styles = StyleSheet.create({
   container: {
     padding: 20,
     paddingBottom: 60,
-    backgroundColor: '#e8f5e9',
+    backgroundColor: '#000', // fundo preto da página
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
-    backgroundColor:'#98E398',  
-    color: '#2e7d32',
+    color: '#fff', // título branco
   },
-  section: {
+  sectionNotificacao: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 20,
-    backgroundColor: '#2AAD7F',
-    padding: 15,
-    borderRadius: 10,
   },
   sectionTitle: {
     fontWeight: 'bold',
-    marginBottom: 10,
     fontSize: 16,
+    color: '#fff', // texto branco
+  },
+  greenSection: {
+    backgroundColor: '#2AAD7F', // fundo verde
+    padding: 15,
+    borderRadius: 10,
+  },
+  section: {
+    marginBottom: 20,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  label: {
+    color: '#fff',
+    marginTop: 5,
+    marginBottom: 5,
   },
   input: {
     borderWidth: 1,
     borderColor: '#999',
     borderRadius: 5,
-    width:'33%',
     padding: 8,
-    marginTop: 5,
-    marginBottom: 10,
     backgroundColor: '#fff',
-  },
-  picker: {
-    backgroundColor: '#fff',
-    marginBottom: 10,
+    color: '#000',
   },
   smallText: {
     fontSize: 12,
