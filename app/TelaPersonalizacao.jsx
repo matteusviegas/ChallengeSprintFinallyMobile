@@ -1,65 +1,61 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import CalculoIMC from './PerguntasIMC';
 
-export default function QuestionarioSimples({ voltarPaginaInicial }) {
+export default function TelaPersonalizacao() {
   const perguntas = [
     {
-      pergunta: 'Qual seu objetivo?',
-      opcoes: ['Perder peso', 'Ganhar massa', 'Manter peso', 'Melhorar saúde geral', 'Monitorar minha alimentação'],
+      pergunta: 'Qual é o seu objetivo?',
+      opcoes: ['Perder peso', 'Ganhar massa', 'Manter peso', 'Melhorar saúde', 'Controlar alimentação'],
     },
     {
-      pergunta: 'Possui alguma restrição? Se sim, qual?',
-      opcoes: ['Sim', 'Não','Diabetes','Pressão alta','Grávidez','Intolerância à lactose', 'Outro']
-    }
+      pergunta: 'Você possui alguma restrição alimentar?',
+      opcoes: ['Não', 'Diabetes', 'Pressão alta', 'Gravidez', 'Intolerância à lactose', 'Outro'],
+    },
   ];
 
+  // Estados principais
   const [indicePergunta, setIndicePergunta] = useState(0);
   const [respostas, setRespostas] = useState([]);
   const [mostrarIMC, setMostrarIMC] = useState(false);
   const [finalizado, setFinalizado] = useState(false);
 
+  // Lógica de seleção de opção
   const handleSelecionarOpcao = (opcao) => {
-    // salva resposta da pergunta atual
     setRespostas([...respostas, { pergunta: perguntas[indicePergunta].pergunta, resposta: opcao }]);
 
-    // Se for a primeira pergunta, abre a tela de IMC
     if (indicePergunta === 0) {
       setMostrarIMC(true);
     } else {
-      // Próxima pergunta
-      if (indicePergunta + 1 >= perguntas.length) {
-        setFinalizado(true);
-      }
+      if (indicePergunta + 1 >= perguntas.length) setFinalizado(true);
       setIndicePergunta(indicePergunta + 1);
     }
   };
 
+  // Retorno do cálculo do IMC
   const handleIMCDone = (resultadoIMC) => {
-    // adiciona o IMC às respostas
-    setRespostas(prev => [
+    setRespostas((prev) => [
       ...prev,
-      { pergunta: 'IMC', resposta: `${resultadoIMC.imc.toFixed(1)} (${resultadoIMC.classificacao})` }
+      { pergunta: 'IMC', resposta: `${resultadoIMC.imc.toFixed(1)} (${resultadoIMC.classificacao})` },
     ]);
-
     setMostrarIMC(false);
-
-    if (indicePergunta + 1 >= perguntas.length) {
-      setFinalizado(true);
-    }
-
-    setIndicePergunta(indicePergunta + 1); // volta pro questionário ou finaliza
+    if (indicePergunta + 1 >= perguntas.length) setFinalizado(true);
+    setIndicePergunta(indicePergunta + 1);
   };
 
-  if (mostrarIMC) {
-    return <CalculoIMC onDone={handleIMCDone} />;
-  }
+  // Mostra tela do IMC
+  if (mostrarIMC) return <CalculoIMC onDone={handleIMCDone} />;
 
+  // Tela final de resultados
   if (finalizado) {
     return (
       <View style={styles.container}>
-        <Text style={styles.title}>Obrigado por nos ajudar!</Text>
-        <Text style={styles.subTitle}>Aqui estão os seus resultados:</Text>
+        <Ionicons name="checkmark-circle" size={80} color="#00E676" style={{ marginBottom: 15 }} />
+        <Text style={styles.title}>🎉 Questionário finalizado!</Text>
+        <Text style={styles.subTitle}>Aqui estão suas respostas:</Text>
+
         <ScrollView style={styles.scroll}>
           {respostas.map((r, i) => (
             <View key={i} style={styles.resultBox}>
@@ -68,25 +64,37 @@ export default function QuestionarioSimples({ voltarPaginaInicial }) {
             </View>
           ))}
         </ScrollView>
-        <TouchableOpacity style={styles.button} onPress={voltarPaginaInicial}>
-          <Text style={styles.buttonText}>Voltar para a página inicial</Text>
+
+        {/* Botão voltar para Home */}
+        <TouchableOpacity style={styles.btnVoltarHome} onPress={() => router.push('/Home')}>
+          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Text style={styles.btnVoltarTexto}>Voltar para Home</Text>
         </TouchableOpacity>
       </View>
     );
   }
 
+  // Pergunta atual
   const perguntaAtual = perguntas[indicePergunta];
 
   return (
     <View style={styles.container}>
+      {/* Botão de voltar no topo */}
+      <TouchableOpacity style={styles.topVoltar} onPress={() => router.push('/Home')}>
+        <Ionicons name="arrow-back" size={22} color="#fff" />
+        <Text style={styles.topVoltarTexto}>Voltar</Text>
+      </TouchableOpacity>
+
       <Text style={styles.pergunta}>{perguntaAtual.pergunta}</Text>
+
       {perguntaAtual.opcoes.map((opcao, index) => (
         <TouchableOpacity
           key={index}
-          style={styles.card}
+          style={styles.btnOpcao}
+          activeOpacity={0.8}
           onPress={() => handleSelecionarOpcao(opcao)}
         >
-          <Text style={styles.cardText}>{opcao}</Text>
+          <Text style={styles.txtOpcao}>{opcao}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -94,78 +102,115 @@ export default function QuestionarioSimples({ voltarPaginaInicial }) {
 }
 
 const styles = StyleSheet.create({
+  // Container geral
   container: {
     flex: 1,
-    padding: 20,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: '#004D40', // Verde escuro elegante
+    padding: 25,
     justifyContent: 'center',
+    alignItems: 'center',
   },
+
+  // Pergunta
   pergunta: {
     fontSize: 26,
-    marginBottom: 20,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    marginBottom: 30,
     textAlign: 'center',
-    fontWeight: '600',
-    color: '#333',
+    lineHeight: 32,
   },
-  card: {
-    backgroundColor: '#98E398',
-    padding: 16,
-    borderRadius: 12,
+
+  // Botão das opções
+  btnOpcao: {
+    backgroundColor: '#00E676', // Verde neon chamativo
+    paddingVertical: 16,
+    borderRadius: 14,
     marginBottom: 15,
+    width: '100%',
     alignItems: 'center',
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 5,
   },
-  cardText: {
+  txtOpcao: {
     fontSize: 18,
-    color: '#000',
-    fontWeight: '500',
+    fontWeight: '700',
+    color: '#004D40',
+    textAlign: 'center',
   },
+
+  // Tela de resultados
   title: {
     fontSize: 28,
-    fontWeight: '700',
+    fontWeight: '900',
+    color: '#FFFFFF',
     textAlign: 'center',
-    marginBottom: 12,
-    color: '#1F3A37',
+    marginBottom: 10,
   },
   subTitle: {
     fontSize: 18,
+    color: '#E0F2F1',
     textAlign: 'center',
     marginBottom: 20,
-    color: '#555',
   },
+
   scroll: {
-    maxHeight: '60%',
-    marginBottom: 20,
+    width: '100%',
+    maxHeight: '50%',
+    marginBottom: 25,
   },
+
   resultBox: {
-    backgroundColor: '#2AAD7F',
-    padding: 12,
-    borderRadius: 10,
+    backgroundColor: '#E0F2F1',
+    padding: 15,
+    borderRadius: 12,
     marginBottom: 12,
   },
   resultPergunta: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#000000ff',
+    fontWeight: '800',
+    color: '#004D40',
   },
   resultResposta: {
     fontSize: 16,
-    color: '#ffffffff',
-    marginTop: 4,
+    color: '#00796B',
+    marginTop: 5,
   },
-  button: {
-    backgroundColor: '#2AAD7F',
-    padding: 14,
-    borderRadius: 12,
+
+  // Botão principal de voltar
+  btnVoltarHome: {
+    flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#00796B',
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    elevation: 4,
   },
-  buttonText: {
-    color: '#000',
-    fontSize: 17,
-    fontWeight: '600',
+  btnVoltarTexto: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
+    marginLeft: 10,
+  },
+
+  // Botão de voltar no topo
+  topVoltar: {
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    backgroundColor: '#00796B',
+    padding: 8,
+    borderRadius: 10,
+    position: 'absolute',
+    top: 40,
+    left: 20,
+  },
+  topVoltarTexto: {
+    color: '#FFFFFF',
+    marginLeft: 6,
+    fontWeight: '700',
   },
 });

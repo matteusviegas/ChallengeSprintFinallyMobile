@@ -1,39 +1,86 @@
-import { useState } from 'react';
-import { Button, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function App() {
   const [notificacao, setNotificacao] = useState(true);
-  const [medicamento, setMedicamento] = useState('Insulina');
-  const [horarioMedicamento, setHorarioMedicamento] = useState('08:00 AM');
-  const [repetirMedicamento, setRepetirMedicamento] = useState('Diário');
+  const [medicamento, setMedicamento] = useState('');
+  const [horarioMedicamento, setHorarioMedicamento] = useState('');
+  const [repetirMedicamento, setRepetirMedicamento] = useState('');
 
-  const [hidratacaoHorario, setHidratacaoHorario] = useState('10:00 AM');
-  const [hidratacaoQuantidade, setHidratacaoQuantidade] = useState('250ml');
+  const [hidratacaoHorario, setHidratacaoHorario] = useState('');
+  const [hidratacaoQuantidade, setHidratacaoQuantidade] = useState('');
 
-  const [refeicaoHorario, setRefeicaoHorario] = useState('12:30 PM');
-  const [refeicaoTipo, setRefeicaoTipo] = useState('Almoço');
+  const [refeicaoHorario, setRefeicaoHorario] = useState('');
+  const [refeicaoTipo, setRefeicaoTipo] = useState('');
 
-  const [suplementoHorario, setSuplementoHorario] = useState('07:30 AM');
-  const [suplementoTipo, setSuplementoTipo] = useState('Vitamina C');
+  const [suplementoHorario, setSuplementoHorario] = useState('');
+  const [suplementoTipo, setSuplementoTipo] = useState('');
 
-  const [alergia, setAlergia] = useState('Camarão');
+  const [alergia, setAlergia] = useState('');
+
+  // Carregar dados salvos
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const data = await AsyncStorage.getItem('registro');
+        if (data) {
+          const json = JSON.parse(data);
+          setNotificacao(json.notificacao ?? true);
+          setMedicamento(json.medicamento ?? '');
+          setHorarioMedicamento(json.horarioMedicamento ?? '');
+          setRepetirMedicamento(json.repetirMedicamento ?? '');
+          setHidratacaoHorario(json.hidratacaoHorario ?? '');
+          setHidratacaoQuantidade(json.hidratacaoQuantidade ?? '');
+          setRefeicaoHorario(json.refeicaoHorario ?? '');
+          setRefeicaoTipo(json.refeicaoTipo ?? '');
+          setSuplementoHorario(json.suplementoHorario ?? '');
+          setSuplementoTipo(json.suplementoTipo ?? '');
+          setAlergia(json.alergia ?? '');
+        }
+      } catch (e) {
+        console.log('Erro ao carregar dados', e);
+      }
+    };
+    loadData();
+  }, []);
+
+  // Salvar dados
+  const salvarDados = async () => {
+    try {
+      const json = {
+        notificacao,
+        medicamento,
+        horarioMedicamento,
+        repetirMedicamento,
+        hidratacaoHorario,
+        hidratacaoQuantidade,
+        refeicaoHorario,
+        refeicaoTipo,
+        suplementoHorario,
+        suplementoTipo,
+        alergia,
+      };
+      await AsyncStorage.setItem('registro', JSON.stringify(json));
+      Alert.alert('Sucesso', 'Dados salvos!');
+    } catch (e) {
+      Alert.alert('Erro', 'Não foi possível salvar os dados.');
+    }
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Registro de Glicemia</Text>
 
-      {/* Seção Notificação */}
       <View style={styles.sectionNotificacao}>
         <Text style={styles.sectionTitle}>NOTIFICAÇÃO</Text>
         <Switch value={notificacao} onValueChange={setNotificacao} />
       </View>
 
-      {/* Seções com fundo verde */}
       <View style={styles.greenSection}>
-        {/* Seção Medicamento */}
         <View style={styles.section}>
           <Text style={styles.label}>Medicamento:</Text>
-          <TextInput style={[styles.input, { width: '100%' }]} value={medicamento} onChangeText={setMedicamento} />
+          <TextInput style={[styles.input]} value={medicamento} onChangeText={setMedicamento} />
 
           <View style={styles.row}>
             <View style={{ flex: 1, marginRight: 5 }}>
@@ -42,17 +89,11 @@ export default function App() {
             </View>
             <View style={{ flex: 1, marginLeft: 5 }}>
               <Text style={styles.label}>Repetir:</Text>
-              <TextInput
-                style={styles.input}
-                value={repetirMedicamento}
-                onChangeText={setRepetirMedicamento}
-                placeholder="Ex: Diário ou Semanal"
-              />
+              <TextInput style={styles.input} value={repetirMedicamento} onChangeText={setRepetirMedicamento} placeholder="Diário ou Semanal" />
             </View>
           </View>
         </View>
 
-        {/* Seção Hidratação */}
         <View style={styles.section}>
           <View style={styles.row}>
             <View style={{ flex: 1, marginRight: 5 }}>
@@ -66,7 +107,6 @@ export default function App() {
           </View>
         </View>
 
-        {/* Seção Refeição */}
         <View style={styles.section}>
           <View style={styles.row}>
             <View style={{ flex: 1, marginRight: 5 }}>
@@ -80,7 +120,6 @@ export default function App() {
           </View>
         </View>
 
-        {/* Seção Suplemento */}
         <View style={styles.section}>
           <View style={styles.row}>
             <View style={{ flex: 1, marginRight: 5 }}>
@@ -94,16 +133,16 @@ export default function App() {
           </View>
         </View>
 
-        {/* Seção Alergia */}
         <View style={styles.section}>
           <Text style={styles.label}>Possui alergia?</Text>
-          <TextInput style={[styles.input, { width: '100%' }]} value={alergia} onChangeText={setAlergia} />
+          <TextInput style={[styles.input]} value={alergia} onChangeText={setAlergia} />
           <Text style={styles.smallText}>Não se preocupe, iremos restringir o cardápio de acordo com sua alergia</Text>
         </View>
       </View>
 
-      {/* Botão salvar */}
-      <Button title="Salvar" onPress={() => alert("Dados salvos (não realmente)")} />
+      <TouchableOpacity style={styles.botaoSalvar} onPress={salvarDados}>
+        <Text style={styles.botaoText}>Salvar</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -112,14 +151,14 @@ const styles = StyleSheet.create({
   container: {
     padding: 20,
     paddingBottom: 60,
-    backgroundColor: '#000', // fundo preto da página
+    backgroundColor: '#000',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
-    color: '#fff', // título branco
+    color: '#fff',
   },
   sectionNotificacao: {
     flexDirection: 'row',
@@ -130,10 +169,10 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontWeight: 'bold',
     fontSize: 16,
-    color: '#fff', // texto branco
+    color: '#fff',
   },
   greenSection: {
-    backgroundColor: '#2AAD7F', // fundo verde
+    backgroundColor: '#2AAD7F',
     padding: 15,
     borderRadius: 10,
   },
@@ -148,10 +187,11 @@ const styles = StyleSheet.create({
     color: '#fff',
     marginTop: 5,
     marginBottom: 5,
+    fontWeight: 'bold',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#999',
+    borderColor: '#fff',
     borderRadius: 5,
     padding: 8,
     backgroundColor: '#fff',
@@ -159,7 +199,19 @@ const styles = StyleSheet.create({
   },
   smallText: {
     fontSize: 12,
-    color: '#555',
+    color: '#111',
     marginTop: 5,
+  },
+  botaoSalvar: {
+    backgroundColor: '#FF5733',
+    paddingVertical: 15,
+    borderRadius: 10,
+    marginTop: 20,
+    alignItems: 'center',
+  },
+  botaoText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
   },
 });

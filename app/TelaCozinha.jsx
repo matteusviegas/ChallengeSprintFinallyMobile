@@ -1,22 +1,33 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, Animated, Easing, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function TelaCozinha() {
   const [geladeiraAberta, setGeladeiraAberta] = useState(false);
-  const [alimento, setAlimento] = useState('Ovos, Queijo, Leite');
+  const [alimento, setAlimento] = useState('');
   const [listaAlimentos, setListaAlimentos] = useState(['Ovos', 'Queijo', 'Leite']);
 
+  const alturaAnimada = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(alturaAnimada, {
+      toValue: geladeiraAberta ? 350 : 0, // altura maior para input + lista
+      duration: 300,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: false,
+    }).start();
+  }, [geladeiraAberta]);
+
   const handleAdicionar = () => {
-    if (alimento.trim() === '') {
+    if (!alimento.trim()) {
       Alert.alert('Erro', 'Digite algum alimento!');
       return;
     }
     const novosItens = alimento.split(',').map((item) => item.trim()).filter(Boolean);
     setListaAlimentos([...listaAlimentos, ...novosItens]);
     Alert.alert('Adicionado', `Você adicionou: ${novosItens.join(', ')}`);
-    setAlimento(''); // limpa o input
+    setAlimento('');
   };
 
   return (
@@ -24,13 +35,13 @@ export default function TelaCozinha() {
       <View style={styles.container}>
         <Text style={styles.texto}>Conta pra gente:</Text>
         <Text style={styles.texto}>
-          O que possui aí com você que queria montar uma RECEITA de acordo com o que BUSCA?
+          O que você tem aí para montar uma receita de acordo com o que busca?
         </Text>
 
         <TouchableOpacity
-          style={[styles.geladeira, geladeiraAberta && styles.geladeiraAberta]}
+          style={styles.geladeira}
           onPress={() => setGeladeiraAberta(!geladeiraAberta)}
-          activeOpacity={1}
+          activeOpacity={0.8}
         >
           <MaterialIcons name="kitchen" size={50} color="#fff" />
           <Text style={styles.geladeiraText}>
@@ -38,27 +49,29 @@ export default function TelaCozinha() {
           </Text>
         </TouchableOpacity>
 
-        {geladeiraAberta && (
-          <View style={styles.conteudoGeladeira}>
-            <Text style={styles.titulo}>NA MINHA{"\n"}GELADEIRA TEM:</Text>
-            <TextInput
-              placeholder="Digite os alimentos separados por vírgula"
-              value={alimento}
-              onChangeText={setAlimento}
-              style={styles.input}
-              multiline={true}
-            />
-            <TouchableOpacity style={styles.botao} onPress={handleAdicionar}>
-              <Text style={styles.botaoText}>Adicionar</Text>
-            </TouchableOpacity>
+        <Animated.View style={[styles.conteudoGeladeira, { height: alturaAnimada }]}>
+          {geladeiraAberta && (
+            <View style={styles.conteudoCentralizado}>
+              <Text style={styles.titulo}>NA MINHA GELADEIRA TEM:</Text>
+              <TextInput
+                placeholder="Digite os alimentos separados por vírgula"
+                value={alimento}
+                onChangeText={setAlimento}
+                style={styles.input}
+                multiline
+              />
+              <TouchableOpacity style={styles.botao} onPress={handleAdicionar}>
+                <Text style={styles.botaoText}>Adicionar</Text>
+              </TouchableOpacity>
 
-            <View style={styles.listaAlimentos}>
-              {listaAlimentos.map((item, index) => (
-                <Text key={index} style={styles.itemLista}>• {item}</Text>
-              ))}
+              <View style={styles.listaAlimentos}>
+                {listaAlimentos.map((item, index) => (
+                  <Text key={index} style={styles.itemLista}>• {item}</Text>
+                ))}
+              </View>
             </View>
-          </View>
-        )}
+          )}
+        </Animated.View>
 
         <View style={styles.botoesExtras}>
           <TouchableOpacity
@@ -67,131 +80,127 @@ export default function TelaCozinha() {
           >
             <Text style={styles.botaoText}>Habilitar Câmera</Text>
           </TouchableOpacity>
+
           <TouchableOpacity
             style={[styles.botaoExtra, styles.botaoComBorda]}
             onPress={() => router.push('/ListadePratos')}
           >
             <Text style={styles.botaoText}>Continuar</Text>
           </TouchableOpacity>
+
           <TouchableOpacity
-            style={[styles.botaoExtra, styles.botaoComBorda, { backgroundColor: '#888' }]}
+            style={[styles.botaoExtra, { backgroundColor: '#888', borderWidth: 2, borderColor: '#fff' }]}
             onPress={() => router.push('/Home')}
           >
             <Text style={styles.botaoText}>Voltar</Text>
           </TouchableOpacity>
         </View>
       </View>
-    
     </ScrollView>
-    
   );
 }
+
 const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   container: {
-    flex: 1,
+    width: '100%',
     padding: 20,
-    backgroundColor: '#000',
+    backgroundColor: '#0B0B0B',
     alignItems: 'center',
   },
   texto: {
-    fontSize: 18,
-    marginBottom: 10,
+    fontSize: 20,
     textAlign: 'center',
-    color: '#fff',
+    color: '#F5F5F5',
+    marginVertical: 8,
   },
   geladeira: {
-    backgroundColor: '#2AAD7F',
-    width: '99%',
+    backgroundColor: '#1ABC9C',
+    width: '95%',
     padding: 20,
-    borderRadius: 15,
+    borderRadius: 20,
     alignItems: 'center',
-    marginBottom: 15,
-  },
-  geladeiraAberta: {
-    backgroundColor: '#2AAD7F',
+    marginVertical: 15,
   },
   geladeiraText: {
-    color: 'black',
-    marginTop: 10,
-    fontSize: 16,
+    color: '#fff',
+    fontSize: 18,
     fontWeight: 'bold',
+    marginTop: 10,
+    textAlign: 'center',
   },
   conteudoGeladeira: {
-    width: '98%',
-    backgroundColor: '#000',
-    padding: 35,
-    borderRadius: 10,
+    width: '95%',
+    backgroundColor: '#111',
+    borderRadius: 15,
+    marginVertical: 15,
+    overflow: 'hidden',
+  },
+  conteudoCentralizado: {
+    flex: 1,
     alignItems: 'center',
-    marginBottom: 15,
+    justifyContent: 'center',
+    paddingVertical: 15,
   },
   titulo: {
-    fontSize: 28,
+    fontSize: 22,
     fontWeight: '700',
     color: '#fff',
-    marginBottom: 15,
     textAlign: 'center',
+    marginBottom: 15,
   },
   input: {
     borderWidth: 1,
     borderColor: '#fff',
     backgroundColor: '#fff',
-    width: '100%',
-    borderRadius: 8,
-    padding: 20,
-    marginBottom: 10,
+    width: '90%',
+    borderRadius: 10,
+    padding: 15,
+    marginBottom: 15,
     color: '#000',
-    fontFamily: 'Poopins',
     fontSize: 16,
   },
   botao: {
-    backgroundColor: '#2AAD7F',
-    padding: 20,
-    width: '79%',
-    borderRadius: 8,
-    marginVertical: 20,
+    backgroundColor: '#1ABC9C',
+    padding: 15,
+    width: '70%',
+    borderRadius: 10,
     alignItems: 'center',
+    marginBottom: 15,
   },
   botaoText: {
-    color: 'white',
+    color: '#fff',
     fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   listaAlimentos: {
-    marginTop: 10,
-    alignSelf: 'flex-start',
-    width: '100%',
+    width: '90%',
+    alignItems: 'center',
   },
   itemLista: {
     color: '#fff',
     fontSize: 16,
-    marginBottom: 4,
+    marginBottom: 5,
   },
   botoesExtras: {
-    flexDirection: 'column',
-    justifyContent: 'center',
     width: '95%',
-    paddingHorizontal: 10,
-    marginTop: 30,
+    marginTop: 20,
+    alignItems: 'center',
   },
   botaoExtra: {
-    marginVertical: 10,
+    width: '80%',
     paddingVertical: 15,
-    borderRadius: 33,
+    borderRadius: 15,
     alignItems: 'center',
-    backgroundColor: '#2AAD7F',
+    backgroundColor: '#1ABC9C',
+    marginVertical: 8,
   },
   botaoComBorda: {
-    borderWidth: 2,
-    borderColor: '#fff',
-  },
-  botaoVoltar: {
-    marginVertical: 20,
-    paddingVertical: 15,
-    borderRadius: 33,
-    alignItems: 'center',
-    backgroundColor: '#888', // cinza
     borderWidth: 2,
     borderColor: '#fff',
   },

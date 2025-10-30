@@ -6,7 +6,8 @@ export default function CalculoIMC({ onDone }) {
   const [altura, setAltura] = useState('');
   const [resultado, setResultado] = useState(null);
 
-  const calcular = () => {
+  // Função simples para calcular IMC
+  const calcularIMC = () => {
     const p = parseFloat(peso.toString().replace(',', '.'));
     const a = parseFloat(altura.toString().replace(',', '.'));
 
@@ -61,10 +62,16 @@ export default function CalculoIMC({ onDone }) {
         style={styles.input}
       />
 
-      <TouchableOpacity style={styles.button} onPress={calcular}>
+      {/* Botões principais */}
+      <TouchableOpacity style={styles.button} onPress={calcularIMC}>
         <Text style={styles.buttonText}>Calcular IMC</Text>
       </TouchableOpacity>
 
+      <TouchableOpacity style={[styles.button, { marginTop: 12 }]} onPress={confirmarEVoltar}>
+        <Text style={styles.buttonText}>OK — Continuar</Text>
+      </TouchableOpacity>
+
+      {/* Resultado abaixo dos botões */}
       {resultado && (
         <View style={styles.resultBox}>
           <Text style={styles.resultText}>IMC: {resultado.imc.toFixed(1)}</Text>
@@ -72,10 +79,6 @@ export default function CalculoIMC({ onDone }) {
           <Text style={styles.resultSub}>Peso: {resultado.peso} kg • Altura: {resultado.altura} m</Text>
         </View>
       )}
-
-      <TouchableOpacity style={[styles.button, { marginTop: 12 }]} onPress={confirmarEVoltar}>
-        <Text style={styles.buttonText}>OK — Continuar</Text>
-      </TouchableOpacity>
     </KeyboardAvoidingView>
   );
 }
@@ -83,53 +86,57 @@ export default function CalculoIMC({ onDone }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
-    backgroundColor: '#0E1E1C',
+    padding: 25,
+    backgroundColor: '#004D40', // mesma cor da tela de personalização
     justifyContent: 'center',
   },
   title: {
-    fontSize: 22,
-    color: '#fff',
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontWeight: '800',
     textAlign: 'center',
-    marginBottom: 14,
+    marginBottom: 20,
   },
   label: {
-    color: '#9FE870',
+    color: '#00E676',
     marginBottom: 6,
-    marginTop: 8,
+    marginTop: 10,
+    fontWeight: '700',
   },
   input: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
+    backgroundColor: '#E0F2F1',
+    borderRadius: 12,
     padding: 12,
     marginBottom: 8,
-  },
-  button: {
-    backgroundColor: '#98E398',
-    padding: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginTop: 6,
-  },
-  buttonText: {
-    color: '#000',
+    color: '#004D40',
     fontWeight: '600',
   },
+  button: {
+    backgroundColor: '#00E676', // mesma cor verde vibrante
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#004D40',
+    fontSize: 18,
+    fontWeight: '700',
+  },
   resultBox: {
+    marginTop: 20,
     backgroundColor: '#1F3A37',
-    padding: 12,
-    borderRadius: 8,
-    marginTop: 12,
+    padding: 15,
+    borderRadius: 12,
     alignItems: 'center',
   },
   resultText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   resultSub: {
-    color: '#fff',
+    color: '#E0F2F1',
     fontSize: 16,
-    marginTop: 4,
+    marginTop: 5,
   },
 });

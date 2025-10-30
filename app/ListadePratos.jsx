@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -74,7 +75,7 @@ const pratos = [
 
 export default function ListaDePratos() {
   const [selecionado, setSelecionado] = useState(null);
-  const screenWidth = Dimensions.get('window').width; // largura da tela
+  const screenWidth = Dimensions.get('window').width;
 
   const togglePrato = (id) => {
     setSelecionado(selecionado === id ? null : id);
@@ -93,7 +94,7 @@ export default function ListaDePratos() {
           >
             <Image
               source={{ uri: prato.imagem }}
-              style={[styles.imagem, { width: screenWidth - 20, height: 200 }]}
+              style={[styles.imagem, { width: screenWidth - 40, height: 200 }]}
             />
             <Text style={styles.nome}>{prato.nome}</Text>
 
@@ -108,21 +109,17 @@ export default function ListaDePratos() {
                   <Text key={index} style={styles.textoItem}>{index + 1}. {item}</Text>
                 ))}
               </View>
-              
             )}
-       
           </TouchableOpacity>
-       
-       
-       ))}
+        ))}
       </View>
 
-       <TouchableOpacity
-                  style={[styles.botaoExtra, styles.botaoComBorda, { backgroundColor: '#888' }]}
-                  onPress={() => router.push('/')}
-                >
-                  <Text style={styles.botaoText}>Voltar</Text>
-                </TouchableOpacity>
+      <TouchableOpacity
+        style={[styles.botaoExtra, styles.botaoComBorda, { backgroundColor: '#888' }]}
+        onPress={() => router.push('/')}
+      >
+        <Text style={styles.botaoText}>Voltar</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -131,52 +128,76 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
     paddingHorizontal: 10,
-    backgroundColor: '#000', // fundo preto
+    backgroundColor: '#0B0B0B',
     alignItems: 'center',
   },
   titulo: {
     fontSize: 22,
     fontWeight: 'bold',
     marginBottom: 20,
-    color: '#fff', // título branco
+    color: '#fff',
+    textAlign: 'center',
   },
   lista: {
     width: '100%',
   },
   card: {
     width: '100%',
-    backgroundColor: '#222',
-    borderRadius: 12,
+    backgroundColor: '#111',
+    borderRadius: 15,
     marginBottom: 20,
     overflow: 'hidden',
-    elevation: 3,
+    alignItems: 'center',
   },
   imagem: {
     height: 200,
     resizeMode: 'cover',
+    borderRadius: 12,
   },
   nome: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    padding: 10,
+    padding: 12,
     textAlign: 'center',
-    backgroundColor: '#2AAD7F',
+    backgroundColor: '#1ABC9C',
     color: '#fff',
+    width: '100%',
   },
-  
   detalhes: {
-    padding: 10,
+    padding: 15,
     backgroundColor: '#111',
+    width: '100%',
+    alignItems: 'center',
   },
   subtitulo: {
     fontWeight: 'bold',
-    marginTop: 5,
+    marginTop: 10,
     marginBottom: 5,
-    color: '#2AAD7F',
+    color: '#1ABC9C',
+    fontSize: 16,
   },
   textoItem: {
-    fontSize: 14,
-    marginBottom: 3,
+    fontSize: 15,
+    marginBottom: 5,
     color: '#fff',
+    textAlign: 'center',
+  },
+  botaoExtra: {
+    width: '80%',
+    paddingVertical: 15,
+    borderRadius: 15,
+    alignItems: 'center',
+    backgroundColor: '#1ABC9C',
+    marginVertical: 15,
+  },
+  botaoComBorda: {
+    borderWidth: 2,
+    borderColor: '#fff',
+  },
+  botaoText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
