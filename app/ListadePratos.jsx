@@ -1,6 +1,16 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useRef, useState } from 'react';
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 const pratos = [
   {
@@ -77,45 +87,93 @@ export default function ListaDePratos() {
   const [selecionado, setSelecionado] = useState(null);
   const screenWidth = Dimensions.get('window').width;
 
+  // Refs de animação
+  const animatedHeights = useRef(pratos.map(() => new Animated.Value(0))).current;
+
   const togglePrato = (id) => {
-    setSelecionado(selecionado === id ? null : id);
+    const index = pratos.findIndex((p) => p.id === id);
+
+    if (selecionado === id) {
+      // fechar
+      Animated.timing(animatedHeights[index], {
+        toValue: 0,
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }).start();
+      setSelecionado(null);
+    } else {
+      // fechar outro aberto
+      if (selecionado !== null) {
+        const prevIndex = pratos.findIndex((p) => p.id === selecionado);
+        Animated.timing(animatedHeights[prevIndex], {
+          toValue: 0,
+          duration: 300,
+          easing: Easing.out(Easing.ease),
+          useNativeDriver: false,
+        }).start();
+      }
+      // abrir novo
+      Animated.timing(animatedHeights[index], {
+        toValue: 180, // altura do detalhe
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }).start();
+      setSelecionado(id);
+    }
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+      bounces={true}
+    >
+      <Text style={styles.tituloGeral}>Receitas da Geladeira</Text>
       <Text style={styles.titulo}>Escolha um prato:</Text>
+
       <View style={styles.lista}>
-        {pratos.map((prato) => (
+        {pratos.map((prato, index) => (
           <TouchableOpacity
             key={prato.id}
-            style={styles.card}
+            style={[
+              styles.card,
+              {
+                shadowOpacity: selecionado === prato.id ? 0.5 : 0.2,
+                transform: [{ scale: selecionado === prato.id ? 1.02 : 1 }],
+              },
+            ]}
             onPress={() => togglePrato(prato.id)}
             activeOpacity={0.9}
           >
             <Image
               source={{ uri: prato.imagem }}
-              style={[styles.imagem, { width: screenWidth - 40, height: 200 }]}
+              style={[styles.imagem, { width: screenWidth - 40 }]}
             />
             <Text style={styles.nome}>{prato.nome}</Text>
 
-            {selecionado === prato.id && (
-              <View style={styles.detalhes}>
-                <Text style={styles.subtitulo}>Ingredientes:</Text>
-                {prato.ingredientes.map((item, index) => (
-                  <Text key={index} style={styles.textoItem}>• {item}</Text>
-                ))}
-                <Text style={styles.subtitulo}>Modo de preparo:</Text>
-                {prato.instrucoes.map((item, index) => (
-                  <Text key={index} style={styles.textoItem}>{index + 1}. {item}</Text>
-                ))}
-              </View>
-            )}
+            <Animated.View
+              style={[
+                styles.detalhes,
+                { height: animatedHeights[index], overflow: 'hidden' },
+              ]}
+            >
+              <Text style={styles.subtitulo}>Ingredientes:</Text>
+              {prato.ingredientes.map((item, idx) => (
+                <Text key={idx} style={styles.textoItem}>{item}</Text>
+              ))}
+              <Text style={styles.subtitulo}>Modo de preparo:</Text>
+              {prato.instrucoes.map((item, idx) => (
+                <Text key={idx} style={styles.textoItem}>{idx + 1}. {item}</Text>
+              ))}
+            </Animated.View>
           </TouchableOpacity>
         ))}
       </View>
 
       <TouchableOpacity
-        style={[styles.botaoExtra, styles.botaoComBorda, { backgroundColor: '#888' }]}
+        style={[styles.botaoExtra, styles.botaoComBorda]}
         onPress={() => router.push('/')}
       >
         <Text style={styles.botaoText}>Voltar</Text>
@@ -130,6 +188,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     backgroundColor: '#0B0B0B',
     alignItems: 'center',
+    paddingBottom: 50,
+  },
+  tituloGeral: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#4CE36C',
+    marginBottom: 15,
+    textAlign: 'center',
   },
   titulo: {
     fontSize: 22,
@@ -146,8 +212,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#111',
     borderRadius: 15,
     marginBottom: 20,
-    overflow: 'hidden',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 8,
+    elevation: 6,
   },
   imagem: {
     height: 200,
@@ -155,39 +224,38 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   nome: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
     padding: 12,
     textAlign: 'center',
-    backgroundColor: '#1ABC9C',
-    color: '#fff',
+    backgroundColor: '#4CE36C',
+    color: '#0B0B0B',
     width: '100%',
   },
   detalhes: {
-    padding: 15,
+    paddingHorizontal: 15,
     backgroundColor: '#111',
     width: '100%',
-    alignItems: 'center',
   },
   subtitulo: {
     fontWeight: 'bold',
     marginTop: 10,
     marginBottom: 5,
-    color: '#1ABC9C',
-    fontSize: 16,
+    color: '#4CE36C',
+    fontSize: 17,
   },
   textoItem: {
-    fontSize: 15,
+    fontSize: 16,
     marginBottom: 5,
-    color: '#fff',
-    textAlign: 'center',
+    color: '#E1E1E6',
+    textAlign: 'left',
   },
   botaoExtra: {
     width: '80%',
     paddingVertical: 15,
     borderRadius: 15,
     alignItems: 'center',
-    backgroundColor: '#1ABC9C',
+    backgroundColor: '#4CE36C',
     marginVertical: 15,
   },
   botaoComBorda: {
@@ -195,7 +263,7 @@ const styles = StyleSheet.create({
     borderColor: '#fff',
   },
   botaoText: {
-    color: '#fff',
+    color: '#0B0B0B',
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',

@@ -1,23 +1,21 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 export default function App() {
   const [notificacao, setNotificacao] = useState(true);
-  const [medicamento, setMedicamento] = useState('');
-  const [horarioMedicamento, setHorarioMedicamento] = useState('');
-  const [repetirMedicamento, setRepetirMedicamento] = useState('');
+  const [categorias, setCategorias] = useState([]);
 
-  const [hidratacaoHorario, setHidratacaoHorario] = useState('');
-  const [hidratacaoQuantidade, setHidratacaoQuantidade] = useState('');
-
-  const [refeicaoHorario, setRefeicaoHorario] = useState('');
-  const [refeicaoTipo, setRefeicaoTipo] = useState('');
-
-  const [suplementoHorario, setSuplementoHorario] = useState('');
-  const [suplementoTipo, setSuplementoTipo] = useState('');
-
-  const [alergia, setAlergia] = useState('');
+  const camposPadrao = ['nome', 'horario', 'repetir']; // padrão para novas categorias
 
   // Carregar dados salvos
   useEffect(() => {
@@ -27,16 +25,36 @@ export default function App() {
         if (data) {
           const json = JSON.parse(data);
           setNotificacao(json.notificacao ?? true);
-          setMedicamento(json.medicamento ?? '');
-          setHorarioMedicamento(json.horarioMedicamento ?? '');
-          setRepetirMedicamento(json.repetirMedicamento ?? '');
-          setHidratacaoHorario(json.hidratacaoHorario ?? '');
-          setHidratacaoQuantidade(json.hidratacaoQuantidade ?? '');
-          setRefeicaoHorario(json.refeicaoHorario ?? '');
-          setRefeicaoTipo(json.refeicaoTipo ?? '');
-          setSuplementoHorario(json.suplementoHorario ?? '');
-          setSuplementoTipo(json.suplementoTipo ?? '');
-          setAlergia(json.alergia ?? '');
+          setCategorias(json.categorias ?? []);
+        } else {
+          // Categorias iniciais
+          setCategorias([
+            {
+              id: 1,
+              nome: 'Medicamento',
+              campos: { nome: '', horario: '', repetir: '' },
+            },
+            {
+              id: 2,
+              nome: 'Hidratação',
+              campos: { horario: '', quantidade: '' },
+            },
+            {
+              id: 3,
+              nome: 'Refeição',
+              campos: { horario: '', tipo: '' },
+            },
+            {
+              id: 4,
+              nome: 'Suplemento',
+              campos: { horario: '', tipo: '' },
+            },
+            {
+              id: 5,
+              nome: 'Alergia',
+              campos: { descricao: '' },
+            },
+          ]);
         }
       } catch (e) {
         console.log('Erro ao carregar dados', e);
@@ -48,19 +66,7 @@ export default function App() {
   // Salvar dados
   const salvarDados = async () => {
     try {
-      const json = {
-        notificacao,
-        medicamento,
-        horarioMedicamento,
-        repetirMedicamento,
-        hidratacaoHorario,
-        hidratacaoQuantidade,
-        refeicaoHorario,
-        refeicaoTipo,
-        suplementoHorario,
-        suplementoTipo,
-        alergia,
-      };
+      const json = { notificacao, categorias };
       await AsyncStorage.setItem('registro', JSON.stringify(json));
       Alert.alert('Sucesso', 'Dados salvos!');
     } catch (e) {
@@ -68,79 +74,86 @@ export default function App() {
     }
   };
 
+  const atualizarCampo = (categoriaId, campo, valor) => {
+    setCategorias((prev) =>
+      prev.map((cat) =>
+        cat.id === categoriaId
+          ? { ...cat, campos: { ...cat.campos, [campo]: valor } }
+          : cat
+      )
+    );
+  };
+
+  const adicionarCategoria = () => {
+    Alert.prompt(
+      'Nova Categoria',
+      'Digite o nome da categoria:',
+      (nomeCategoria) => {
+        if (!nomeCategoria) return;
+
+        // Cria campos padrão: nome, horário, repetir
+        const novosCampos = {};
+        camposPadrao.forEach((c) => (novosCampos[c] = ''));
+
+        const novaCategoria = {
+          id: categorias.length + 1,
+          nome: nomeCategoria,
+          campos: novosCampos,
+        };
+        setCategorias((prev) => [...prev, novaCategoria]);
+      }
+    );
+  };
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Registro de Glicemia</Text>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
+      <Text style={styles.title}>Registro de Glicemia e Hábitos</Text>
 
       <View style={styles.sectionNotificacao}>
-        <Text style={styles.sectionTitle}>NOTIFICAÇÃO</Text>
-        <Switch value={notificacao} onValueChange={setNotificacao} />
+        <Text style={styles.sectionTitle}>Notificações</Text>
+        <Switch
+          value={notificacao}
+          onValueChange={setNotificacao}
+          trackColor={{ false: '#999', true: '#4CE36C' }}
+          thumbColor={notificacao ? '#0B0B0B' : '#fff'}
+        />
       </View>
 
-      <View style={styles.greenSection}>
-        <View style={styles.section}>
-          <Text style={styles.label}>Medicamento:</Text>
-          <TextInput style={[styles.input]} value={medicamento} onChangeText={setMedicamento} />
-
-          <View style={styles.row}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Text style={styles.label}>Horário:</Text>
-              <TextInput style={styles.input} value={horarioMedicamento} onChangeText={setHorarioMedicamento} />
+      {categorias.map((categoria) => (
+        <View key={categoria.id} style={styles.greenSection}>
+          <Text style={styles.categoriaTitle}>{categoria.nome}</Text>
+          {Object.keys(categoria.campos).map((campo) => (
+            <View key={campo} style={styles.section}>
+              <Text style={styles.label}>
+                {campo.charAt(0).toUpperCase() + campo.slice(1)}:
+              </Text>
+              <TextInput
+                style={[
+                  styles.input,
+                  { backgroundColor: notificacao ? '#fff' : '#ddd' },
+                ]}
+                value={categoria.campos[campo]}
+                onChangeText={(valor) => atualizarCampo(categoria.id, campo, valor)}
+                editable={notificacao}
+                placeholder={`Digite ${campo}`}
+              />
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Text style={styles.label}>Repetir:</Text>
-              <TextInput style={styles.input} value={repetirMedicamento} onChangeText={setRepetirMedicamento} placeholder="Diário ou Semanal" />
-            </View>
-          </View>
+          ))}
         </View>
+      ))}
 
-        <View style={styles.section}>
-          <View style={styles.row}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Text style={styles.label}>Hidratação - Horário:</Text>
-              <TextInput style={styles.input} value={hidratacaoHorario} onChangeText={setHidratacaoHorario} />
-            </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Text style={styles.label}>Quantidade:</Text>
-              <TextInput style={styles.input} value={hidratacaoQuantidade} onChangeText={setHidratacaoQuantidade} />
-            </View>
-          </View>
-        </View>
+      <TouchableOpacity style={styles.botaoAdd} onPress={adicionarCategoria}>
+        <Text style={styles.botaoText}>Adicionar Categoria</Text>
+      </TouchableOpacity>
 
-        <View style={styles.section}>
-          <View style={styles.row}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Text style={styles.label}>Refeição - Horário:</Text>
-              <TextInput style={styles.input} value={refeicaoHorario} onChangeText={setRefeicaoHorario} />
-            </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Text style={styles.label}>Tipo:</Text>
-              <TextInput style={styles.input} value={refeicaoTipo} onChangeText={setRefeicaoTipo} />
-            </View>
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <View style={styles.row}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Text style={styles.label}>Suplemento - Horário:</Text>
-              <TextInput style={styles.input} value={suplementoHorario} onChangeText={setSuplementoHorario} />
-            </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Text style={styles.label}>Tipo:</Text>
-              <TextInput style={styles.input} value={suplementoTipo} onChangeText={setSuplementoTipo} />
-            </View>
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.label}>Possui alergia?</Text>
-          <TextInput style={[styles.input]} value={alergia} onChangeText={setAlergia} />
-          <Text style={styles.smallText}>Não se preocupe, iremos restringir o cardápio de acordo com sua alergia</Text>
-        </View>
-      </View>
-
-      <TouchableOpacity style={styles.botaoSalvar} onPress={salvarDados}>
+      <TouchableOpacity
+        style={[styles.botaoSalvar, !notificacao && { backgroundColor: '#999' }]}
+        onPress={salvarDados}
+        disabled={!notificacao}
+      >
         <Text style={styles.botaoText}>Salvar</Text>
       </TouchableOpacity>
     </ScrollView>
@@ -152,18 +165,20 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 60,
     backgroundColor: '#000',
+    alignItems: 'center',
   },
   title: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: 'bold',
     marginBottom: 20,
-    textAlign: 'center',
     color: '#fff',
+    textAlign: 'center',
   },
   sectionNotificacao: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    width: '100%',
     marginBottom: 20,
   },
   sectionTitle: {
@@ -175,43 +190,50 @@ const styles = StyleSheet.create({
     backgroundColor: '#2AAD7F',
     padding: 15,
     borderRadius: 10,
-  },
-  section: {
+    width: '100%',
     marginBottom: 20,
   },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  categoriaTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#0B0B0B',
+    marginBottom: 10,
+  },
+  section: {
+    marginBottom: 15,
   },
   label: {
     color: '#fff',
-    marginTop: 5,
-    marginBottom: 5,
     fontWeight: 'bold',
+    marginBottom: 5,
   },
   input: {
     borderWidth: 1,
     borderColor: '#fff',
     borderRadius: 5,
     padding: 8,
-    backgroundColor: '#fff',
     color: '#000',
-  },
-  smallText: {
-    fontSize: 12,
-    color: '#111',
-    marginTop: 5,
   },
   botaoSalvar: {
     backgroundColor: '#FF5733',
     paddingVertical: 15,
     borderRadius: 10,
-    marginTop: 20,
+    marginTop: 10,
     alignItems: 'center',
+    width: '100%',
+  },
+  botaoAdd: {
+    backgroundColor: '#4CE36C',
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginBottom: 15,
+    alignItems: 'center',
+    width: '100%',
   },
   botaoText: {
-    color: '#fff',
+    color: '#0B0B0B',
     fontWeight: 'bold',
     fontSize: 16,
+    textAlign: 'center',
   },
 });

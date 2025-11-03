@@ -20,36 +20,41 @@ export default function NossoTimeScreen() {
         <Text style={styles.title}>Nosso Time</Text>
         <Text style={styles.subtitle}>Conheça melhor quem está por trás da NUTRICODE</Text>
 
-        <ImageBackground source={fundo} style={styles.card} imageStyle={styles.cardBackground}>
+        {/* CARD LUCAS */}
+        <View style={styles.card}>
           <Image source={lucasImg} style={styles.avatar} />
-          <View>
+          <View style={styles.cardText}>
             <Text style={styles.name}>LUCAS SIQUEIRA</Text>
             <Text style={styles.info}>LucasSiqueira1910</Text>
             <Text style={styles.rm}>RM: 561914</Text>
           </View>
-        </ImageBackground>
+        </View>
 
-        <ImageBackground source={fundo} style={styles.card} imageStyle={styles.cardBackground}>
+        {/* CARD MATTEUS */}
+        <View style={styles.card}>
           <Image source={matteusImg} style={styles.avatar} />
-          <View>
+          <View style={styles.cardText}>
             <Text style={styles.name}>MATTEUS VIEGAS</Text>
             <Text style={styles.info}>From Edit DevOps | Java</Text>
             <Text style={styles.rm}>RM: 561090</Text>
           </View>
-        </ImageBackground>
+        </View>
 
-        <ImageBackground source={fundo} style={styles.card} imageStyle={styles.cardBackground}>
+        {/* CARD SULAMITA */}
+        <View style={styles.card}>
           <Image source={sulamitaImg} style={styles.avatar} />
-          <View>
+          <View style={styles.cardText}>
             <Text style={styles.name}>SULAMITA VIEGAS</Text>
             <Text style={styles.info}>Web Designer | QA | UX/UI Quality</Text>
             <Text style={styles.rm}>RM: 561089</Text>
           </View>
-        </ImageBackground>
+        </View>
 
+        {/* SKILLS */}
         <Text style={styles.section}>SKILLS</Text>
         <Text style={styles.text}>JavaScript, Node.js, React, C#, Cloud, Banco de Dados</Text>
 
+        {/* PARCEIROS */}
         <Text style={styles.section}>Parceiros</Text>
         <Text style={styles.text}>FIAP | Oracle | Microsoft | JetBrains | AWS</Text>
       </ScrollView>
@@ -62,61 +67,79 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    padding: 20,
-    alignItems:'center',
-    width:'100%',
-    backgroundColor: 'rgba(14, 30, 28, 0.8)',
+    paddingVertical: 30,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    width: '100%',
+    backgroundColor: '#1B1F27', // fundo escuro neutro
   },
   title: {
-    color: 'white',
-    fontSize: 24,
+    color: '#E1E1E6',
+    fontSize: 28,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 5,
   },
   subtitle: {
-    color: '#9FE870',
+    color: '#4CE36C', // verde neon
     textAlign: 'center',
-    marginBottom: 15,
+    marginBottom: 20,
+    fontSize: 16,
+    fontStyle: 'italic',
   },
   card: {
     flexDirection: 'row',
-    padding: 10,
-    borderRadius: 10,
-    marginBottom: 10,
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 15,
     alignItems: 'center',
-    overflow: 'hidden',
+    backgroundColor: '#2C313A', // card escuro suave
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 6,
+    width: '100%',
   },
-  cardBackground: {
-    borderRadius: 10,
-    opacity: 0.2, 
+  cardText: {
+    flex: 1,
+    justifyContent: 'center',
   },
   avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    marginRight: 10,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    marginRight: 15,
+    borderWidth: 2,
+    borderColor: '#4CE36C', // verde neon
   },
   name: {
-    color: '#fff',
-    fontSize: 16,
+    color: '#4CE36C', // verde neon
+    fontSize: 18,
     fontWeight: 'bold',
   },
   info: {
-    color: '#9FE870',
+    color: '#E1E1E6',
+    fontSize: 14,
+    marginTop: 2,
   },
   rm: {
-    color: '#ccc',
+    color: '#A5A5AF',
     fontSize: 12,
+    marginTop: 2,
   },
   section: {
-    color: '#9FE870',
+    color: '#4CE36C',
     fontWeight: 'bold',
-    fontSize: 18,
-    marginTop: 15,
+    fontSize: 20,
+    marginTop: 25,
+    marginBottom: 5,
+    alignSelf: 'flex-start',
   },
   text: {
-    color: 'white',
-    marginBottom: 10,
+    color: '#E1E1E6',
+    fontSize: 15,
+    marginBottom: 15,
+    textAlign: 'center',
   },
 });
