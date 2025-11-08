@@ -1,9 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import {
   Image,
   ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 
@@ -17,6 +20,12 @@ export default function NossoTimeScreen() {
   return (
     <ImageBackground source={fundo} style={styles.background} resizeMode="cover">
       <ScrollView contentContainerStyle={styles.container}>
+        {/* Botão Voltar */}
+        <TouchableOpacity style={styles.btnVoltar} onPress={() => router.push('/Home')}>
+          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Text style={styles.btnVoltarText}>Voltar</Text>
+        </TouchableOpacity>
+
         <Text style={styles.title}>Nosso Time</Text>
         <Text style={styles.subtitle}>Conheça melhor quem está por trás da NUTRICODE</Text>
 
@@ -55,7 +64,7 @@ export default function NossoTimeScreen() {
         <Text style={styles.text}>JavaScript, Node.js, React, C#, Cloud, Banco de Dados</Text>
 
         {/* PARCEIROS */}
-        <Text style={styles.section}>Parceiros</Text>
+        <Text style={styles.section}>PARCEIROS</Text>
         <Text style={styles.text}>FIAP | Oracle | Microsoft | JetBrains | AWS</Text>
       </ScrollView>
     </ImageBackground>
@@ -73,18 +82,34 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: '#1B1F27', // fundo escuro neutro
   },
+  btnVoltar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    marginBottom: 20,
+    backgroundColor: '#4CE36C',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 10,
+  },
+  btnVoltarText: {
+    color: '#0B0B0B',
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginLeft: 6,
+  },
   title: {
     color: '#E1E1E6',
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 5,
+    marginBottom: 10,
   },
   subtitle: {
-    color: '#4CE36C', // verde neon
+    color: '#4CE36C',
     textAlign: 'center',
-    marginBottom: 20,
-    fontSize: 16,
+    marginBottom: 25,
+    fontSize: 18,
     fontStyle: 'italic',
   },
   card: {
@@ -115,31 +140,31 @@ const styles = StyleSheet.create({
   },
   name: {
     color: '#4CE36C', // verde neon
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
   },
   info: {
     color: '#E1E1E6',
-    fontSize: 14,
+    fontSize: 16,
     marginTop: 2,
   },
   rm: {
     color: '#A5A5AF',
-    fontSize: 12,
+    fontSize: 14,
     marginTop: 2,
   },
   section: {
-    color: '#4CE36C',
+    color: '#4CE36C', // mesma cor dos nomes
     fontWeight: 'bold',
-    fontSize: 20,
-    marginTop: 25,
-    marginBottom: 5,
-    alignSelf: 'flex-start',
+    fontSize: 24,
+    marginTop: 30,
+    marginBottom: 10,
+    textAlign: 'center',
   },
   text: {
-    color: '#E1E1E6',
-    fontSize: 15,
-    marginBottom: 15,
+    color: '#FFFFFF',
+    fontSize: 18,
+    marginBottom: 20,
     textAlign: 'center',
   },
 });

@@ -43,7 +43,7 @@ export default function TelaCozinha() {
           onPress={() => setGeladeiraAberta(!geladeiraAberta)}
           activeOpacity={0.8}
         >
-          <MaterialIcons name="kitchen" size={50} color="#fff" />
+          <MaterialIcons name="kitchen" size={48} color="#4CE36C" />
           <Text style={styles.geladeiraText}>
             {geladeiraAberta ? 'Fechar Geladeira' : 'Abrir Geladeira'}
           </Text>
@@ -55,6 +55,7 @@ export default function TelaCozinha() {
               <Text style={styles.titulo}>NA MINHA GELADEIRA TEM:</Text>
               <TextInput
                 placeholder="Digite os alimentos separados por vírgula"
+                placeholderTextColor="#9aa7a0"
                 value={alimento}
                 onChangeText={setAlimento}
                 style={styles.input}
@@ -77,6 +78,7 @@ export default function TelaCozinha() {
           <TouchableOpacity
             style={[styles.botaoExtra, styles.botaoComBorda]}
             onPress={() => Alert.alert('Camera', 'Abrir câmera')}
+            activeOpacity={0.85}
           >
             <Text style={styles.botaoText}>Habilitar Câmera</Text>
           </TouchableOpacity>
@@ -84,13 +86,15 @@ export default function TelaCozinha() {
           <TouchableOpacity
             style={[styles.botaoExtra, styles.botaoComBorda]}
             onPress={() => router.push('/ListadePratos')}
+            activeOpacity={0.85}
           >
             <Text style={styles.botaoText}>Continuar</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.botaoExtra, { backgroundColor: '#888', borderWidth: 2, borderColor: '#fff' }]}
+            style={[styles.botaoExtra, styles.botaoVoltar]}
             onPress={() => router.push('/Home')}
+            activeOpacity={0.85}
           >
             <Text style={styles.botaoText}>Voltar</Text>
           </TouchableOpacity>
@@ -105,6 +109,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#0B0B0B',
   },
   container: {
     width: '100%',
@@ -115,27 +120,33 @@ const styles = StyleSheet.create({
   texto: {
     fontSize: 20,
     textAlign: 'center',
-    color: '#F5F5F5',
+    color: '#E1E1E6',
     marginVertical: 8,
   },
+
+  /* GELADEIRA (agora com tom escuro e acento verde) */
   geladeira: {
-    backgroundColor: '#1ABC9C',
+    backgroundColor: '#111',         // fundo escuro (mesma vibe dos cards de pratos)
     width: '95%',
     padding: 20,
     borderRadius: 20,
     alignItems: 'center',
     marginVertical: 15,
+    borderWidth: 1,
+    borderColor: 'rgba(76,227,108,0.08)', // leve contorno verde translúcido
   },
   geladeiraText: {
-    color: '#fff',
+    color: '#4CE36C',                // texto em verde neon (chama atenção)
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: '700',
     marginTop: 10,
     textAlign: 'center',
   },
+
+  /* CONTEÚDO EXPANDIDO (input + lista) */
   conteudoGeladeira: {
     width: '95%',
-    backgroundColor: '#111',
+    backgroundColor: '#111',        // mantém o bloco escuro
     borderRadius: 15,
     marginVertical: 15,
     overflow: 'hidden',
@@ -143,50 +154,53 @@ const styles = StyleSheet.create({
   conteudoCentralizado: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     paddingVertical: 15,
   },
   titulo: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '700',
-    color: '#fff',
+    color: '#E1E1E6',
     textAlign: 'center',
-    marginBottom: 15,
+    marginBottom: 12,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#fff',
-    backgroundColor: '#fff',
+    borderColor: '#2EE6A4',        // borda suave verde
+    backgroundColor: '#1F3A37',    // fundo do input escuro (não branco)
     width: '90%',
     borderRadius: 10,
-    padding: 15,
-    marginBottom: 15,
-    color: '#000',
+    padding: 12,
+    marginBottom: 12,
+    color: '#E1E1E6',
     fontSize: 16,
   },
   botao: {
-    backgroundColor: '#1ABC9C',
-    padding: 15,
+    backgroundColor: '#4CE36C',    // botão verde claro (acento)
+    padding: 14,
     width: '70%',
     borderRadius: 10,
     alignItems: 'center',
     marginBottom: 15,
   },
   botaoText: {
-    color: '#fff',
+    color: '#0B0B0B',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
     textAlign: 'center',
   },
   listaAlimentos: {
     width: '90%',
-    alignItems: 'center',
+    alignItems: 'flex-start',
+    marginTop: 6,
   },
   itemLista: {
-    color: '#fff',
+    color: '#E1E1E6',
     fontSize: 16,
-    marginBottom: 5,
+    marginBottom: 6,
   },
+
+  /* BOTOES EXTRAS - ESCUROS, ACENTO VERDE */
   botoesExtras: {
     width: '95%',
     marginTop: 20,
@@ -197,11 +211,16 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderRadius: 15,
     alignItems: 'center',
-    backgroundColor: '#1ABC9C',
+    backgroundColor: '#111',        // fundo escuro (para combinar com os cards)
     marginVertical: 8,
   },
   botaoComBorda: {
     borderWidth: 2,
-    borderColor: '#fff',
+    borderColor: '#4CE36C',        // borda verde neon
+  },
+  botaoVoltar: {
+    backgroundColor: '#2E8B57',    // verde mais escuro para diferenciar o voltar
+    borderWidth: 2,
+    borderColor: '#2E8B57',
   },
 });

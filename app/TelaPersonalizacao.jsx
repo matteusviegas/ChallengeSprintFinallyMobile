@@ -14,6 +14,19 @@ export default function TelaPersonalizacao() {
       pergunta: 'Você possui alguma restrição alimentar?',
       opcoes: ['Não', 'Diabetes', 'Pressão alta', 'Gravidez', 'Intolerância à lactose', 'Outro'],
     },
+    {
+      pergunta: 'Com que frequência você pratica atividades físicas e qual o nível de intensidade?',
+      opcoes: ['Não pratico', '1-2 vezes por semana, leve', '3-4 vezes por semana, moderado', '5+ vezes por semana, intenso'],
+    },
+    {
+      pergunta: 'Como você descreveria seus hábitos alimentares atualmente?',
+      opcoes: [
+        'Comer de forma irregular, sem rotina',
+        'Tento comer saudável, mas ainda consumo ultraprocessados',
+        'Mantenho uma alimentação equilibrada na maior parte do tempo',
+        'Seguo uma dieta bem estruturada, contando calorias/macros',
+      ],
+    },
   ];
 
   // Estados principais
@@ -102,16 +115,13 @@ export default function TelaPersonalizacao() {
 }
 
 const styles = StyleSheet.create({
-  // Container geral
   container: {
     flex: 1,
-    backgroundColor: '#004D40', // Verde escuro elegante
+    backgroundColor: '#004D40',
     padding: 25,
     justifyContent: 'center',
     alignItems: 'center',
   },
-
-  // Pergunta
   pergunta: {
     fontSize: 26,
     fontWeight: '800',
@@ -120,10 +130,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 32,
   },
-
-  // Botão das opções
   btnOpcao: {
-    backgroundColor: '#00E676', // Verde neon chamativo
+    backgroundColor: '#00E676',
     paddingVertical: 16,
     borderRadius: 14,
     marginBottom: 15,
@@ -141,8 +149,6 @@ const styles = StyleSheet.create({
     color: '#004D40',
     textAlign: 'center',
   },
-
-  // Tela de resultados
   title: {
     fontSize: 28,
     fontWeight: '900',
@@ -156,13 +162,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 20,
   },
-
   scroll: {
     width: '100%',
     maxHeight: '50%',
     marginBottom: 25,
   },
-
   resultBox: {
     backgroundColor: '#E0F2F1',
     padding: 15,
@@ -179,8 +183,6 @@ const styles = StyleSheet.create({
     color: '#00796B',
     marginTop: 5,
   },
-
-  // Botão principal de voltar
   btnVoltarHome: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -196,8 +198,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginLeft: 10,
   },
-
-  // Botão de voltar no topo
   topVoltar: {
     flexDirection: 'row',
     alignSelf: 'flex-start',

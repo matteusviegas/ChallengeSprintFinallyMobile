@@ -1,9 +1,14 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Button, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Button, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function IMCGlicemiaScreen() {
   // --- Estado IMC ---
   const [objetivo, setObjetivo] = useState(false);
+  const [altura, setAltura] = useState('1.70'); // metros
+  const [peso, setPeso] = useState('70'); // kg
+  const [idade, setIdade] = useState('25'); // anos
+  const [imc, setIMC] = useState(null);
 
   // --- Estado Registro de Glicemia ---
   const [data, setData] = useState('');
@@ -11,6 +16,19 @@ export default function IMCGlicemiaScreen() {
   const [valor, setValor] = useState('');
   const [registros, setRegistros] = useState([]);
 
+  // --- Cálculo IMC ---
+  const calcularIMC = () => {
+    const alturaNum = parseFloat(altura.replace(',', '.'));
+    const pesoNum = parseFloat(peso.replace(',', '.'));
+    if (isNaN(alturaNum) || isNaN(pesoNum) || alturaNum <= 0 || pesoNum <= 0) {
+      alert('Informe peso e altura válidos!');
+      return;
+    }
+    const resultado = pesoNum / (alturaNum * alturaNum);
+    setIMC(resultado.toFixed(1));
+  };
+
+  // --- Adicionar registro de glicemia ---
   const adicionarRegistro = () => {
     if (!data || !hora || !valor) {
       alert('Preencha todos os campos!');
@@ -28,46 +46,79 @@ export default function IMCGlicemiaScreen() {
     setValor('');
   };
 
-  const media = registros.length
+  // --- Média glicemia ---
+  const mediaGlicemia = registros.length
     ? (registros.reduce((acc, cur) => acc + cur.valor, 0) / registros.length).toFixed(2)
     : 0;
 
   return (
     <ScrollView style={styles.container}>
+      {/* ------------------ BOTÃO VOLTAR HOME ------------------ */}
+      <TouchableOpacity style={styles.btnVoltar} onPress={() => router.push('/Home')}>
+        <Text style={styles.btnVoltarText}>← Voltar para Home</Text>
+      </TouchableOpacity>
+
       {/* ------------------ DASHBOARD IMC ------------------ */}
       <Text style={styles.title}>IMC</Text>
-      <Text style={styles.tag}>Mulher</Text>
-
-      <View style={styles.card}>
-        <Text style={styles.subTitle}>Sobrepeso</Text>
-        <Text style={styles.value}>28.9 kg/m²</Text>
-        <Text style={styles.desc}>Ideal: 47.4 a 63.7 Kg</Text>
-      </View>
 
       <View style={styles.infoRow}>
-        <Text style={styles.infoBox}>IDADE: XXXXX</Text>
-        <Text style={styles.infoBox}>PESO: XXXXX</Text>
-        <Text style={styles.infoBox}>ALTURA: XXXXX</Text>
+        <TextInput
+          style={styles.infoBox}
+          value={idade}
+          onChangeText={setIdade}
+          placeholder="Idade"
+          keyboardType="numeric"
+          placeholderTextColor="#999"
+        />
+        <TextInput
+          style={styles.infoBox}
+          value={peso}
+          onChangeText={setPeso}
+          placeholder="Peso (kg)"
+          keyboardType="numeric"
+          placeholderTextColor="#999"
+        />
+        <TextInput
+          style={styles.infoBox}
+          value={altura}
+          onChangeText={setAltura}
+          placeholder="Altura (m)"
+          keyboardType="numeric"
+          placeholderTextColor="#999"
+        />
       </View>
 
+      <View style={styles.card}>
+        <Text style={styles.subTitle}>
+          {imc
+            ? imc < 18.5
+              ? 'Magreza'
+              : imc < 25
+              ? 'Normal'
+              : imc < 30
+              ? 'Sobrepeso'
+              : 'Obesidade'
+            : 'Aguardando cálculo'}
+        </Text>
+        <Text style={styles.value}>{imc ?? '--'} kg/m²</Text>
+        <Text style={styles.desc}>
+          {imc
+            ? `Peso ideal: ${(altura * altura * 18.5).toFixed(1)} a ${(altura * altura * 24.9).toFixed(1)} kg`
+            : 'Preencha peso e altura e calcule!'}
+        </Text>
+        <Button title="Calcular IMC" color="#9FE870" onPress={calcularIMC} />
+      </View>
+
+      {/* ------------------ RELATÓRIO COZINHA ------------------ */}
       <Text style={styles.section}>RELATÓRIO - COZINHA</Text>
       <View style={styles.reportBox}>
-        <Text style={styles.text}>Você ingeriu X calorias hoje. Seu limite é Y.</Text>
-      </View>
-
-      <Text style={styles.section}>RELATÓRIO - IMC</Text>
-      <View style={styles.graph}>
-        <Text style={{ color: '#999' }}>[ Gráfico ]</Text>
-      </View>
-
-      <View style={styles.switchRow}>
-        <Text style={styles.switchText}>ALTERAR OBJETIVO?</Text>
-        <Switch value={objetivo} onValueChange={setObjetivo} />
+        <Text style={styles.text}>
+          Você ingeriu 1200 calorias hoje. Seu limite recomendado é 2000 calorias.
+        </Text>
       </View>
 
       {/* ------------------ REGISTRO DE GLICEMIA ------------------ */}
-      <Text style={[styles.section, { marginTop: 30 }]}>Registro de Glicemia</Text>
-
+      <Text style={styles.section}>Registro de Glicemia</Text>
       <View style={styles.form}>
         <Text>Data (ex: 2023-10-15):</Text>
         <TextInput
@@ -100,6 +151,7 @@ export default function IMCGlicemiaScreen() {
         <Button title="Adicionar Registro" onPress={adicionarRegistro} color="#9FE870" />
       </View>
 
+      {/* Lista de registros */}
       <View style={styles.lista}>
         <Text style={styles.subtitle}>Registros</Text>
         {registros.length === 0 && <Text style={{ color: '#fff' }}>Nenhum registro ainda.</Text>}
@@ -113,8 +165,16 @@ export default function IMCGlicemiaScreen() {
         ))}
       </View>
 
+      {/* Média glicemia */}
       <View style={styles.media}>
-        <Text style={styles.subtitle}>Média: {media} mg/dL</Text>
+        <Text style={styles.subtitle}>Média da glicemia: {mediaGlicemia} mg/dL</Text>
+        <Text style={styles.subtitle}>Último IMC: {imc ?? '--'} kg/m²</Text>
+      </View>
+
+      {/* Alterar objetivo */}
+      <View style={styles.switchRow}>
+        <Text style={styles.switchText}>Alterar Objetivo?</Text>
+        <Switch value={objetivo} onValueChange={setObjetivo} />
       </View>
     </ScrollView>
   );
@@ -123,69 +183,33 @@ export default function IMCGlicemiaScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0E1E1C', // fundo preto
+    backgroundColor: '#0E1E1C',
     padding: 20,
   },
-  title: { color: 'white', fontSize: 24, fontWeight: 'bold', textAlign: 'center' },
-  tag: {
-    backgroundColor: '#E95F8A',
-    alignSelf: 'center',
-    color: 'white',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 10,
-    marginVertical: 8,
-  },
-  card: { backgroundColor: '#1F3A37', padding: 15, borderRadius: 10, alignItems: 'center' },
-  subTitle: { color: '#9FE870' },
-  value: { color: 'white', fontSize: 28, fontWeight: 'bold' },
-  desc: { color: '#ccc', fontSize: 12 },
-  infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 10 },
-  infoBox: {
-    color: 'white',
-    backgroundColor: '#1F3A37',
+  btnVoltar: {
+    marginBottom: 15,
     padding: 10,
+    backgroundColor: '#1F3A37',
     borderRadius: 8,
-    flex: 1,
-    textAlign: 'center',
-    marginHorizontal: 4,
+    alignSelf: 'flex-start',
   },
+  btnVoltarText: { color: '#fff', fontWeight: 'bold' },
+  title: { color: 'white', fontSize: 24, fontWeight: 'bold', textAlign: 'center' },
   section: { color: '#9FE870', fontSize: 18, fontWeight: 'bold', marginTop: 10 },
+  card: { backgroundColor: '#1F3A37', padding: 15, borderRadius: 10, alignItems: 'center', marginVertical: 10 },
+  subTitle: { color: '#9FE870', fontWeight: 'bold', fontSize: 16, marginBottom: 4 },
+  value: { color: '#fff', fontSize: 28, fontWeight: 'bold' },
+  desc: { color: '#ccc', fontSize: 12, marginBottom: 6 },
   reportBox: { backgroundColor: '#1F3A37', padding: 10, borderRadius: 8, marginTop: 4 },
   text: { color: 'white' },
-  graph: {
-    backgroundColor: '#1F3A37',
-    height: 120,
-    borderRadius: 8,
-    marginTop: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 20 },
-  switchText: { color: 'white', fontWeight: 'bold' },
-
-  // --- Registro de Glicemia ---
-  form: {
-    backgroundColor: '#1F3A37',
-    padding: 15,
-    borderRadius: 10,
-    marginTop: 10,
-    marginBottom: 20,
-  },
-  input: {
-    backgroundColor: '#fff',
-    color: '#000',
-    borderRadius: 5,
-    padding: 10,
-    marginBottom: 10,
-  },
-  lista: {
-    backgroundColor: '#1F3A37',
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 20,
-  },
+  form: { backgroundColor: '#1F3A37', padding: 15, borderRadius: 10, marginTop: 10, marginBottom: 20 },
+  input: { backgroundColor: '#fff', color: '#000', borderRadius: 5, padding: 10, marginBottom: 10 },
+  lista: { backgroundColor: '#1F3A37', padding: 15, borderRadius: 8, marginBottom: 20 },
   registro: { paddingVertical: 5, borderBottomColor: '#555', borderBottomWidth: 0.5 },
   media: { padding: 15, backgroundColor: '#1F3A37', borderRadius: 8, marginBottom: 30 },
-  subtitle: { fontWeight: 'bold', fontSize: 18, marginBottom: 10, color: '#9FE870' },
+  subtitle: { fontWeight: 'bold', fontSize: 16, marginBottom: 6, color: '#9FE870' },
+  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 20 },
+  switchText: { color: 'white', fontWeight: 'bold' },
+  infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 10 },
+  infoBox: { backgroundColor: '#1F3A37', color: 'white', padding: 10, borderRadius: 8, flex: 1, textAlign: 'center', marginHorizontal: 4 },
 });

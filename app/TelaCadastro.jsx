@@ -3,19 +3,21 @@ import { useState } from 'react';
 import {
   Alert,
   Image,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 
-// Importando os ícones locais
 import userIcon from '../src/assets/icons/User.png';
-import { default as confirmIcon, default as senhaIcon } from '../src/assets/icons/lock.png';
-import emailIcon from '../src/assets/icons/mail.png';
-
-
+import lockIcon from '../src/assets/icons/lock.png';
+import mailIcon from '../src/assets/icons/mail.png';
 
 export default function TelaCadastro() {
   const [nome, setNome] = useState('');
@@ -37,225 +39,228 @@ export default function TelaCadastro() {
       Alert.alert('Erro', 'Você precisa aceitar os termos!');
       return;
     }
-
     Alert.alert('Sucesso', 'Cadastro realizado!');
     router.push('/TelaLogin');
   };
 
-  // ✅ Estilos
-  const inputContainerStyle = {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '80%',
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    marginBottom: 10,
-    backgroundColor: '#98E398',
-    borderColor: '#fff',
-  };
-
-  const inputTextStyle = {
-    flex: 1,
-    color: '#2AAD7F',
-    fontFamily: 'Poppins',
-    fontWeight: 'bold',
-  };
-
-  const iconStyle = {
-    width: 20,
-    height: 20,
-    marginRight: 10,
-    resizeMode: 'contain',
-  };
-
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: 16,
-        padding: 20,
-        backgroundColor: '#000',
-      }}
-    >
-      {/* ✅ ÁREA DAS 2 IMAGENS NO TOPO */}
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          width: '100%',
-          marginBottom: 20,
-        }}
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#000" />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.container}
       >
-        {/* ✅ Imagem 1 - troque o link ou use import */}
-        <Image
-          source={{ uri: 'https://via.placeholder.com/150' }} // <-- COLOQUE SUA URL AQUI
-          // source={imgTopo1}  // <-- OU use import local
-          style={{
-            width: '48%',
-            height: 100,
-            borderRadius: 10,
-            borderWidth: 1,
-            borderColor: '#fff',
-          }}
-        />
-
-        {/* ✅ Imagem 2 */}
-        <Image
-          source={{ uri: 'https://via.placeholder.com/150' }} // <-- TROQUE AQUI
-          // source={imgTopo2}
-          style={{
-            width: '48%',
-            height: 100,
-            borderRadius: 10,
-            borderWidth: 1,
-            borderColor: '#fff',
-          }}
-        />
-      </View>
-
-      {/* ✅ TÍTULO */}
-      <Text
-        style={{
-          fontSize: 24,
-          marginBottom: 20,
-          color: '#fff',
-          fontFamily: 'Poppins',
-          fontWeight: 'bold',
-        }}
-      >
-        Insira seus dados
-      </Text>
-
-      {/* Nome */}
-      <View style={inputContainerStyle}>
-        <Image source={userIcon} style={iconStyle} />
-        <TextInput
-          placeholder="Nome de usuário:"
-          value={nome}
-          onChangeText={setNome}
-          style={inputTextStyle}
-          placeholderTextColor="#2AAD7F"
-        />
-      </View>
-
-      {/* Email */}
-      <View style={inputContainerStyle}>
-        <Image source={emailIcon} style={iconStyle} />
-        <TextInput
-          placeholder="E-mail:"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          style={inputTextStyle}
-          placeholderTextColor="#2AAD7F"
-        />
-      </View>
-
-      {/* Senha */}
-      <View style={inputContainerStyle}>
-        <Image source={senhaIcon} style={iconStyle} />
-        <TextInput
-          placeholder="Senha:"
-          value={senha}
-          onChangeText={setSenha}
-          secureTextEntry
-          style={inputTextStyle}
-          placeholderTextColor="#2AAD7F"
-        />
-      </View>
-
-      {/* Confirmar Senha */}
-      <View style={inputContainerStyle}>
-        <Image source={confirmIcon} style={iconStyle} />
-        <TextInput
-          placeholder="Confirmar Senha:"
-          value={confirmSenha}
-          onChangeText={setConfirmSenha}
-          secureTextEntry
-          style={inputTextStyle}
-          placeholderTextColor="#2AAD7F"
-        />
-      </View>
-
-      {/* Termos */}
-      <TouchableOpacity
-        onPress={() => setAceitaTermos(!aceitaTermos)}
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          marginBottom: 20,
-          paddingHorizontal: 10,
-        }}
-      >
-        <View
-          style={{
-            width: 15,
-            height: 15,
-            borderWidth: 1,
-            borderColor: '#fff',
-            marginRight: 10,
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: aceitaTermos ? '#98E398' : '#000',
-          }}
-        >
-          {aceitaTermos && <Text style={{ color: '#000' }}>✓</Text>}
+        <View style={styles.topImagesRow}>
+          <Image source={{ uri: 'https://via.placeholder.com/150' }} style={styles.topImage} />
+          <Image source={{ uri: 'https://via.placeholder.com/150' }} style={styles.topImage} />
         </View>
-        <Text
-          style={{
-            color: '#98E398',
-            fontFamily: 'Poppins',
-            fontWeight: 'bold',
-          }}
-        >
-          Ao continuar, você aceita nossa Política de Privacidade e Termos de Uso
-        </Text>
-      </TouchableOpacity>
 
-      {/* Botão Cadastrar */}
-      <Pressable
-        onPress={handleCadastrar}
-        style={{
-          backgroundColor: '#98E398',
-          paddingVertical: 14,
-          paddingHorizontal: 40,
-          borderRadius: 20,
-          borderWidth: 1,
-          borderColor: '#fff',
-        }}
-      >
-        <Text
-          style={{
-            color: '#000',
-            fontFamily: 'Poppins',
-            fontWeight: 'bold',
-            fontSize: 16,
-            textAlign: 'center',
-          }}
-        >
-          Cadastrar
-        </Text>
-      </Pressable>
+        <Text style={styles.formTitle}>Insira seus dados</Text>
 
-      {/* Link para login */}
-      <TouchableOpacity
-        onPress={() => router.push('/TelaLogin')}
-        style={{ marginTop: 20 }}
-      >
-        <Text
-          style={{
-            color: '#fff',
-            fontFamily: 'Poppins',
-            fontWeight: 'bold',
-          }}
-        >
-          Já tem uma conta? <Text style={{ color: '#98E398' }}>login</Text>
-        </Text>
-      </TouchableOpacity>
-    </View>
+        <View style={styles.form}>
+          <View style={styles.inputContainer}>
+            <Image source={userIcon} style={styles.icon} />
+            <TextInput
+              placeholder="Nome de usuário"
+              value={nome}
+              onChangeText={setNome}
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+            />
+          </View>
+
+          <View style={styles.inputContainer}>
+            <Image source={mailIcon} style={styles.icon} />
+            <TextInput
+              placeholder="E-mail"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+              autoCapitalize="none"
+            />
+          </View>
+
+          <View style={styles.inputContainer}>
+            <Image source={lockIcon} style={styles.icon} />
+            <TextInput
+              placeholder="Senha"
+              value={senha}
+              onChangeText={setSenha}
+              secureTextEntry
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+            />
+          </View>
+
+          <View style={styles.inputContainer}>
+            <Image source={lockIcon} style={styles.icon} />
+            <TextInput
+              placeholder="Confirmar senha"
+              value={confirmSenha}
+              onChangeText={setConfirmSenha}
+              secureTextEntry
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+            />
+          </View>
+
+          <TouchableOpacity onPress={() => setAceitaTermos(!aceitaTermos)} style={styles.termsRow}>
+            <View style={[styles.checkbox, aceitaTermos && styles.checkboxChecked]}>
+              {aceitaTermos && <Text style={styles.checkboxTick}>✓</Text>}
+            </View>
+            <Text style={styles.termsText}>
+              Ao continuar, você aceita nossa Política de Privacidade e Termos de Uso
+            </Text>
+          </TouchableOpacity>
+
+          <Pressable onPress={handleCadastrar} style={styles.primaryButton}>
+            <Text style={styles.primaryButtonText}>Cadastrar</Text>
+          </Pressable>
+
+          <View style={styles.rowBetween}>
+            <TouchableOpacity onPress={() => router.push('/TelaLogin')}>
+              <Text style={styles.linkText}>
+                Já tem uma conta? <Text style={styles.linkAccent}>login</Text>
+              </Text>
+            </TouchableOpacity>
+
+            <Pressable onPress={() => router.back()} style={styles.backButton}>
+              <Text style={styles.backButtonText}>Voltar</Text>
+            </Pressable>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  topImagesRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: 20,
+  },
+  topImage: {
+    width: '48%',
+    height: 100,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#ffffff22',
+  },
+  formTitle: {
+    fontSize: 22,
+    color: '#fff',
+    fontWeight: '700',
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  form: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 12,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '85%',
+    backgroundColor: '#ffffff10',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: '#ffffff22',
+  },
+  icon: {
+    width: 20,
+    height: 20,
+    marginRight: 12,
+    tintColor: '#DFF7EA',
+  },
+  inputText: {
+    flex: 1,
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 15,
+  },
+  primaryButton: {
+    backgroundColor: '#98E398',
+    paddingVertical: 14,
+    paddingHorizontal: 36,
+    borderRadius: 16,
+    marginTop: 10,
+  },
+  primaryButtonText: {
+    color: '#000',
+    fontWeight: '700',
+    fontSize: 16,
+    textAlign: 'center',
+  },
+  rowBetween: {
+    width: '85%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  linkText: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  linkAccent: {
+    color: '#98E398',
+    fontWeight: '800',
+  },
+  backButton: {
+    backgroundColor: '#027a4d',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+  },
+  termsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '85%',
+    marginVertical: 8,
+  },
+  checkbox: {
+    width: 18,
+    height: 18,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#ffffff55',
+    marginRight: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+  },
+  checkboxChecked: {
+    backgroundColor: '#98E398',
+    borderColor: '#98E398',
+  },
+  checkboxTick: {
+    color: '#022',
+    fontWeight: '700',
+  },
+  termsText: {
+    color: '#98E398',
+    fontWeight: '600',
+    flex: 1,
+  },
+});

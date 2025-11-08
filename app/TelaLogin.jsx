@@ -3,16 +3,20 @@ import { useState } from 'react';
 import {
   Alert,
   Image,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 
-// 👇 Importando os ícones locais (.png)
-import usuarioIcon from '../src/assets/icons/lock.png';
 import userIcon from '../src/assets/icons/User.png';
+import lockIcon from '../src/assets/icons/lock.png';
 
 export default function TelaLogin() {
   const [email, setEmail] = useState('');
@@ -23,137 +27,162 @@ export default function TelaLogin() {
       Alert.alert('Erro', 'Preencha todos os campos!');
       return;
     }
-
     Alert.alert('Sucesso', 'Login realizado!');
   };
 
-  // 👇 Estilo compartilhado para os campos com ícone
-  const inputContainerStyle = {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '80%',
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    marginBottom: 10,
-    backgroundColor: '#2AAD7F',
-    borderColor: '#fff',
-  };
-
-  const inputTextStyle = {
-    flex: 1,
-    color: '#ffff',
-    fontFamily: 'Poppins',
-    fontWeight: 'bold',
-  };
-
-  const iconStyle = {
-    width: 20,
-    height: 20,
-    marginRight: 10,
-    resizeMode: 'contain',
-  };
-
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: 16,
-        padding: 20,
-        backgroundColor: '#000',
-      }}
-    >
-      <Text
-        style={{
-          fontSize: 15,
-          marginBottom: 2,
-          padding:'0px',
-          color: '#fff',
-          fontFamily: 'Poppins',
-          fontWeight: 'bold',
-        }}
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#000" />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.container}
       >
-       Saúde não é tendência —  
-       é estratégia.
-      </Text>
-<Text
-        style={{
-          fontSize: 15,
-          color: '#fff',
-          fontFamily: 'Poppins',
-          fontWeight: 'bold',
-        }}
-      >E você acaba de ganhar uma!</Text>
-      {/* Campo Email com Ícone */}
-      <View style={inputContainerStyle}>
-        <Image source={userIcon} style={iconStyle} />
-        <TextInput
-          placeholder="E-mail:"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          style={inputTextStyle}
-          placeholderTextColor="#ffff"
-        />
-      </View>
+        <View style={styles.brandArea}>
+          <Text style={styles.title}>Saúde não é tendência — é estratégia.</Text>
+          <Text style={styles.subtitle}>E você acaba de ganhar uma!</Text>
+        </View>
 
-      {/* Campo Senha com Ícone */}
-      <View style={inputContainerStyle}>
-        <Image source={usuarioIcon} style={iconStyle} />
-        <TextInput
-          placeholder="Senha:"
-          value={senha}
-          onChangeText={setSenha}
-          secureTextEntry
-          style={inputTextStyle}
-          placeholderTextColor="#fffff"
-        />
-      </View>
+        <View style={styles.form}>
+          <View style={styles.inputContainer}>
+            <Image source={userIcon} style={styles.icon} />
+            <TextInput
+              placeholder="E-mail"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+              autoCapitalize="none"
+              autoCorrect={false}
+            />
+          </View>
 
-      {/* Botão Entrar */}
-      <Pressable
-        onPress={handleLogin}
-        style={{
-          backgroundColor: '#2AAD7F',
-          paddingVertical: 14,
-          paddingHorizontal: 40,
-          borderRadius: 20,
-          borderWidth: 1,
-          marginTop: 10,
-        }}
-      >
-        <Text
-          style={{
-            color: '#ffff',
-            fontFamily: 'Poppins',
-            fontWeight: 'bold',
-            fontSize: 16,
-            textAlign: 'center',
-          }}
-        >
-          Entrar
-        </Text>
-      </Pressable>
+          <View style={styles.inputContainer}>
+            <Image source={lockIcon} style={styles.icon} />
+            <TextInput
+              placeholder="Senha"
+              value={senha}
+              onChangeText={setSenha}
+              secureTextEntry
+              placeholderTextColor="#DFF7EA"
+              style={styles.inputText}
+            />
+          </View>
 
-      {/* Link para cadastro */}
-      <TouchableOpacity
-  onPress={() => router.push('/TelaCadastro')}
-  style={{ marginTop: 20 }}
->
-  <Text
-    style={{
-      color: '#fff',
-      fontFamily: 'Poppins',
-      fontWeight: 'bold',
-    }}
-  >
-    Não tem uma <Text style={{ color: '#2AAD7F' }}>conta?</Text> 
-  </Text>
-</TouchableOpacity>
+          <Pressable onPress={handleLogin} style={styles.primaryButton}>
+            <Text style={styles.primaryButtonText}>Entrar</Text>
+          </Pressable>
 
-    </View>
+          <View style={styles.rowBetween}>
+            <TouchableOpacity onPress={() => router.push('/TelaCadastro')}>
+              <Text style={styles.linkText}>
+                Não tem uma <Text style={styles.linkAccent}>conta?</Text>
+              </Text>
+            </TouchableOpacity>
+
+            <Pressable onPress={() => router.back()} style={styles.backButton}>
+              <Text style={styles.backButtonText}>Voltar</Text>
+            </Pressable>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  brandArea: {
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  title: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  subtitle: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: 6,
+  },
+  form: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 10,
+    gap: 12,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '85%',
+    backgroundColor: '#0f2f24',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: '#ffffff22',
+  },
+  icon: {
+    width: 20,
+    height: 20,
+    marginRight: 12,
+    tintColor: '#DFF7EA',
+  },
+  inputText: {
+    flex: 1,
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 15,
+  },
+  primaryButton: {
+    backgroundColor: '#00C06B',
+    paddingVertical: 14,
+    paddingHorizontal: 36,
+    borderRadius: 16,
+    marginTop: 10,
+  },
+  primaryButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 16,
+    textAlign: 'center',
+  },
+  rowBetween: {
+    width: '85%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  linkText: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  linkAccent: {
+    color: '#00C06B',
+    fontWeight: '800',
+  },
+  backButton: {
+    backgroundColor: '#059a55',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+  },
+});
