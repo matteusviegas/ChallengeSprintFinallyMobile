@@ -182,10 +182,7 @@ export default function TelaCadastro() {
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: "#000",
-  },
+  safe: { flex: 1, backgroundColor: "#000" },
   container: {
     flex: 1,
     alignItems: "center",
@@ -212,11 +209,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     textAlign: "center",
   },
-  form: {
-    width: "100%",
-    alignItems: "center",
-    gap: 12,
-  },
+  form: { width: "100%", alignItems: "center", gap: 12 },
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -260,24 +253,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 10,
   },
-  linkText: {
-    color: "#fff",
-    fontWeight: "600",
-  },
-  linkAccent: {
-    color: "#98E398",
-    fontWeight: "800",
-  },
+  linkText: { color: "#fff", fontWeight: "600" },
+  linkAccent: { color: "#98E398", fontWeight: "800" },
   backButton: {
     backgroundColor: "#027a4d",
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 12,
   },
-  backButtonText: {
-    color: "#fff",
-    fontWeight: "700",
-  },
+  backButtonText: { color: "#fff", fontWeight: "700" },
   termsRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -299,13 +283,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#98E398",
     borderColor: "#98E398",
   },
-  checkboxTick: {
-    color: "#022",
-    fontWeight: "700",
-  },
-  termsText: {
-    color: "#98E398",
-    fontWeight: "600",
-    flex: 1,
-  },
+  checkboxTick: { color: "#022", fontWeight: "700" },
+  termsText: { color: "#98E398", fontWeight: "600", flex: 1 },
 });
