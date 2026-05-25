@@ -26,7 +26,7 @@ export default function NossoTimeScreen() {
           <Text style={styles.btnVoltarText}>Voltar</Text>
         </TouchableOpacity>
 
-        <Text style={styles.title}>Nosso Time</Text>
+        <Text style={styles.title}>Noso Time</Text>
         <Text style={styles.subtitle}>Conheca melhor quem está por trás da NUTRICODE</Text>
 
         <View style={styles.card}>
@@ -41,7 +41,7 @@ export default function NossoTimeScreen() {
         <View style={styles.card}>
           <Image source={matteusImg} style={styles.avatar} />
           <View style={styles.cardText}>
-            <Text style={styles.name}>MATTEUS VIEGAS</Text>
+            <Text style={styles.name}>MATEUS VIEGAS</Text>
             <Text style={styles.info}>From Edit DevOps | Java</Text>
             <Text style={styles.rm}>RM: 561090</Text>
           </View>
