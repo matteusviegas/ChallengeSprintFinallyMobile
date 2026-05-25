@@ -1,0 +1,115 @@
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 25,
+    backgroundColor: "#004D40",
+  },
+  headerContainer: {
+    width: "100%",
+    marginTop: 40,
+    marginBottom: 20,
+    alignItems: "center",
+    flexDirection: "column",
+    gap: 12,
+  },
+  topVoltar: {
+    backgroundColor: "#00796B",
+    padding: 8,
+    borderRadius: 10,
+    flexDirection: "row",
+    alignSelf: "flex-start",
+  },
+  topVoltarTexto: {
+    color: "#FFFFFF",
+    marginLeft: 6,
+    fontWeight: "700",
+  },
+  headerTitulo: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#ffffff",
+    textAlign: "center",
+  },
+  card: {
+    width: "100%",
+    backgroundColor: "#00796B",
+    borderRadius: 16,
+    padding: 18,
+  },
+  descricao: {
+    color: "#E0F2F1",
+    fontSize: 16,
+    marginBottom: 18,
+    lineHeight: 22,
+  },
+  subtitulo: {
+    color: "#FFFFFF",
+    fontSize: 20,
+    fontWeight: "700",
+    marginBottom: 10,
+  },
+  texto: {
+    color: "#E0F2F1",
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  metricsContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: 12,
+    marginBottom: 24,
+  },
+  metricCard: {
+    width: "47%",
+    backgroundColor: "#009688",
+    borderRadius: 16,
+    paddingVertical: 18,
+    paddingHorizontal: 12,
+    alignItems: "center",
+  },
+  metricValue: {
+    color: "#FFFFFF",
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  metricLabel: {
+    color: "#B2DFDB",
+    fontSize: 13,
+    marginTop: 4,
+    textAlign: "center",
+  },
+  errorTitle: {
+    color: "#FFFFFF",
+    fontSize: 24,
+    fontWeight: "700",
+    marginTop: 16,
+  },
+  errorText: {
+    color: "#B2DFDB",
+    fontSize: 16,
+    marginTop: 8,
+    textAlign: "center",
+  },
+  errorContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 25,
+    backgroundColor: "#004D40",
+  },
+  botao: {
+    backgroundColor: "#00796B",
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    marginTop: 20,
+  },
+  botaoTexto: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+});
