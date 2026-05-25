@@ -27,7 +27,7 @@ export default function NossoTimeScreen() {
         </TouchableOpacity>
 
         <Text style={styles.title}>Nosso Time</Text>
-        <Text style={styles.subtitle}>Conheça melhor quem está por trás da NUTRICODE</Text>
+        <Text style={styles.subtitle}>Conheca melhor quem está por trás da NUTRICODE</Text>
 
         <View style={styles.card}>
           <Image source={lucasImg} style={styles.avatar} />
